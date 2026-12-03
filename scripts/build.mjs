@@ -13,6 +13,7 @@ const publicImage = new URL('images/profile.jpg', siteUrl).href;
 const profile = JSON.parse(await readFile(path.join(root, 'data/profile.json'), 'utf8'));
 const landing = JSON.parse(await readFile(path.join(root, 'data/landing.json'), 'utf8'));
 const recent = JSON.parse(await readFile(path.join(root, 'data/recent.json'), 'utf8'));
+const rawRedirects = JSON.parse(await readFile(path.join(root, 'data/redirects.json'), 'utf8'));
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const items = (list, origin, compact = false) => (list || []).filter(item => new URL(item.url).origin === origin).map(item => {
   if (compact) return `<li class="recent-item"><details><summary>${escape(item.title.split(' - ')[0])}</summary><p>${escape(item.description)}</p><a href="${escape(item.url)}">Open ${origin.includes('projects') ? 'project' : 'reference'}</a></details></li>`;
@@ -25,6 +26,50 @@ const siteHeader = await readFile(path.join(root, 'src/partials/header.html'), '
 const values = { siteHeader, ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev', true), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev', true) };
 const template = await readFile(path.join(root, 'src/index.html'), 'utf8');
 const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in values)) throw new Error(`Unknown template field ${key}`); return values[key]; });
+
+const reservedTopLevel = new Set(['css', 'js', 'images', 'webfonts', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'index.html', '404.html']);
+const redirects = Object.create(null);
+for (const [rawSlug, target] of Object.entries(rawRedirects)) {
+  const slug = String(rawSlug).replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (!slug || !/^[a-z0-9/_-]+$/.test(slug) || slug.split('/').some(seg => !seg || seg === '.' || seg === '..')) {
+    throw new Error(`Invalid redirect slug: ${rawSlug}`);
+  }
+  const topSegment = slug.split('/')[0];
+  if (reservedTopLevel.has(topSegment)) throw new Error(`Redirect slug collides with site asset: ${slug}`);
+  if (slug in redirects) throw new Error(`Duplicate redirect slug after normalization: ${slug}`);
+  const parsed = new URL(String(target));
+  if (!['https:', 'http:', 'mailto:'].includes(parsed.protocol)) {
+    throw new Error(`Unsupported redirect URL protocol for ${slug}: ${target}`);
+  }
+  redirects[slug] = parsed.href;
+}
+
+const redirectShell = ({ title, headMeta, bodyContent, script }) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>${escape(title)}</title>
+  ${headMeta}
+  <style>
+    :root{color-scheme:dark light;--bg:#0d1422;--text:#edf2fa;--muted:#a5b2c7;--accent:#9db8ff}
+    @media(prefers-color-scheme:light){:root{--bg:#f5f7fa;--text:#172033;--muted:#667085;--accent:#315efb}}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--text);font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:520px;text-align:center}
+    p{margin:0 0 12px;color:var(--muted)}
+    a{color:var(--accent)}
+  </style>
+  <script>${script}</script>
+</head>
+<body>
+  <main>${bodyContent}</main>
+</body>
+</html>
+`;
+
+const safeJson = value => JSON.stringify(value).replace(/</g, '\\u003c');
+
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await writeFile(path.join(output, 'index.html'), html);
@@ -33,6 +78,36 @@ await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitem
 await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl)}</loc></url></urlset>\n`);
 await writeFile(path.join(output, 'llms.txt'), `# ${profile.name} (${profile.nickname})\n\n> ${profile.metaDescription}\n\n${profile.shortBio}\n\n## Website\n\n- [Profile](${publicUrl})\n- [Blog](https://md.eknath.dev/): Engineering articles and notes.\n- [Projects](https://projects.eknath.dev/): Projects and experiments.\n- [QuickRef](https://qref.eknath.dev/): Developer references.\n- [GitHub](https://github.com/Eganathan)\n- [LinkedIn](${profile.linkedin})\n`);
 
+for (const [slug, targetUrl] of Object.entries(redirects)) {
+  const targetDir = path.join(output, slug);
+  await mkdir(targetDir, { recursive: true });
+  const pageHtml = redirectShell({
+    title: `Redirecting · ${profile.nickname}`,
+    headMeta: `<meta http-equiv="refresh" content="0; url=${escape(targetUrl)}">`,
+    bodyContent: `<p>Redirecting to destination…</p><p><a href="${escape(targetUrl)}">${escape(targetUrl)}</a></p>`,
+    script: `window.location.replace(${safeJson(targetUrl)});`,
+  });
+  await writeFile(path.join(targetDir, 'index.html'), pageHtml);
+}
+
+const notFoundScript = [
+  `const redirects=${safeJson(redirects)};`,
+  `const basePath=${safeJson(siteUrl.pathname)};`,
+  `const homeUrl=${safeJson(publicUrl)};`,
+  `const rawPath=window.location.pathname;`,
+  `const relPath=rawPath.startsWith(basePath)?rawPath.slice(basePath.length):rawPath;`,
+  `const slug=relPath.replace(/^\\/+|\\/+$/g,'').toLowerCase();`,
+  `const target=Object.prototype.hasOwnProperty.call(redirects,slug)?redirects[slug]:homeUrl;`,
+  `window.location.replace(target);`,
+].join('');
+const notFoundHtml = redirectShell({
+  title: `Redirecting · ${profile.name} (${profile.nickname})`,
+  headMeta: `<noscript><meta http-equiv="refresh" content="0; url=${escape(publicUrl)}"></noscript>`,
+  bodyContent: `<p>Redirecting…</p><p><a href="${escape(publicUrl)}">Return to ${escape(siteUrl.host)}</a></p>`,
+  script: notFoundScript,
+});
+await writeFile(path.join(output, '404.html'), notFoundHtml);
+
 // Explicit public assets only: PHP endpoints, deployment scripts and source stay out.
 for (const name of ['css', 'js', 'images', 'webfonts', 'favicon.ico']) await cp(path.join(root, name), path.join(output, name), { recursive: true });
-console.log('Static landing page built in dist/');
+console.log(`Static landing page built in dist/ (${Object.keys(redirects).length} redirects).`);

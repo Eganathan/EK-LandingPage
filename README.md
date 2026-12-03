@@ -15,6 +15,7 @@ Open http://127.0.0.1:1318/. Deploy only the contents of `dist/`.
 - `css/home.css`: Landing layout and responsive typography.
 - `js/home.js`: theme preference and optional recent-content refresh.
 - `data/landing.json`: Landing-specific editorial copy. The biography comes from canonical profile.json.
+- `data/redirects.json`: Short-link redirect table (`eknath.dev/<slug> -> destination URL`). Built as static `dist/<slug>/index.html` redirects alongside a `dist/404.html` fallback that resolves case-insensitive slugs or returns unrecognized paths to `eknath.dev`.
 - `data/profile.json`: generated from Command Center `shared/brand/profile.json`.
 - `data/recent.json`: fallback snapshot from Command Center `npm run content:sync`.
 - `css/ek-tokens.css`: generated from Command Center `shared/site-theme/ek-tokens.css`.
