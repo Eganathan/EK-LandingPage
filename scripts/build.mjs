@@ -27,7 +27,7 @@ const values = { siteHeader, ...Object.fromEntries(Object.entries({ ...profile, 
 const template = await readFile(path.join(root, 'src/index.html'), 'utf8');
 const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in values)) throw new Error(`Unknown template field ${key}`); return values[key]; });
 
-const reservedTopLevel = new Set(['css', 'js', 'images', 'webfonts', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'index.html', '404.html']);
+const reservedTopLevel = new Set(['css', 'js', 'images', 'fonts', 'webfonts', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'index.html', '404.html']);
 const redirects = Object.create(null);
 for (const [rawSlug, target] of Object.entries(rawRedirects)) {
   const slug = String(rawSlug).replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -109,5 +109,5 @@ const notFoundHtml = redirectShell({
 await writeFile(path.join(output, '404.html'), notFoundHtml);
 
 // Explicit public assets only: PHP endpoints, deployment scripts and source stay out.
-for (const name of ['css', 'js', 'images', 'webfonts', 'favicon.ico']) await cp(path.join(root, name), path.join(output, name), { recursive: true });
+for (const name of ['css', 'js', 'images', 'fonts', 'webfonts', 'favicon.ico']) await cp(path.join(root, name), path.join(output, name), { recursive: true });
 console.log(`Static landing page built in dist/ (${Object.keys(redirects).length} redirects).`);

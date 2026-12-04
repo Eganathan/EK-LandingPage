@@ -66,3 +66,4 @@ footer a{margin-left:0}footer a:first-of-type{margin-left:auto}
 .form-fallback{padding:16px 24px;margin:0}
 .form-fallback a{color:var(--ek-accent);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:620px){.dialog-header{padding:18px 16px 14px;gap:12px}.dialog-header h2{font-size:1.2rem}.form-fallback{padding:14px 16px}.contact-dialog{border-radius:8px}.form-frame iframe{height:65dvh}}
+.socials svg{width:1.1rem;height:1.1rem;display:block}
