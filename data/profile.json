@@ -6,9 +6,9 @@
   "organisation": "Zoho",
   "headline": "Software Engineer at Zoho | Mobile & Multiplatform Systems | Building Products & AI-Assisted Workflows | KUG Chennai Core Team | DevFest Speaker",
   "tagline": "Understand the problem. Build what helps.",
-  "shortBio": "I’m a software engineer at Zoho, working across mobile and multiplatform development. I’m expanding into developer tooling, automation, and the practical use of AI in engineering. Outside work, I volunteer with KUG Chennai and speak at developer events.",
+  "shortBio": "I’m a software engineer at Zoho, working across mobile and multiplatform development. I’m expanding into developer tooling, automation, and the practical use of AI in engineering. Outside work, I’m on the core team of the Kotlin User Group Chennai and speak at developer events.",
   "pageTitle": "Eganathan R (Eknath) · Software Engineer & Builder",
-  "metaDescription": "Eganathan R (Eknath), software engineer at Zoho. Mobile, multiplatform and AI-assisted engineering. KUG Chennai volunteer and DevFest speaker.",
+  "metaDescription": "Eganathan R (Eknath), software engineer at Zoho. Mobile, multiplatform and AI-assisted engineering. KUG Chennai core team and DevFest speaker.",
   "interests": [
     "Software architecture",
     "Product engineering",
@@ -20,7 +20,7 @@
     "Learning in public"
   ],
   "linkedin": "https://www.linkedin.com/in/eganathan/",
-  "community": "KUG Chennai core team & volunteer",
+  "community": "KUG Chennai core team",
   "speaking": "DevFest speaker",
   "blogIntroduction": "MangoDriod is where I think through software, systems, and the changing practice of engineering. I write about architecture, multiplatform development, and my experiments with AI-assisted workflows—including the decisions, trade-offs, and unfinished questions behind them."
 }
