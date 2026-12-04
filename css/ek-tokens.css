@@ -4,6 +4,20 @@
   --ek-page-background: linear-gradient(var(--ek-bg), var(--ek-bg));
   --ek-font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --ek-font-display: Manrope, "DM Sans", sans-serif;
+  /* Type scale shared by every eknath.dev site. Values mirror ek-theme.css; use these instead of ad-hoc pixel sizes. */
+  --ek-fs-micro: 10px;
+  --ek-fs-label: 11px;
+  --ek-fs-meta: 12px;
+  --ek-fs-small: 13px;
+  --ek-fs-body: 15px;
+  --ek-fs-h4: 16px;
+  --ek-fs-h3: 18px;
+  --ek-fs-h2-section: 20px;
+  --ek-fs-h2: 24px;
+  --ek-fs-h1-prose: 30px;
+  --ek-fs-h1-article: clamp(29px, 3.5vw, 44px);
+  --ek-lh-body: 1.7;
+  --ek-lh-prose: 1.9;
   --ek-bg: #f5f7fa;
   --ek-bg-end: #eef2f8;
   --ek-panel: #ffffff;
@@ -66,4 +80,11 @@
   --ek-green: #b1caa8;
   --ek-amber: #dfc18b;
   --ek-purple: #c3b2ca;
+}
+@media (max-width: 600px) {
+  :root {
+    --ek-fs-body: 14px;
+    --ek-fs-h3: 17px;
+    --ek-fs-h2: 21px;
+  }
 }
