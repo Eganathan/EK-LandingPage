@@ -1,0 +1,51 @@
+{
+  "bios": [
+    { "id": "bio-line", "label": "One line", "text": "Eganathan R (Eknath) is a software engineer at Zoho working across mobile and multiplatform development." },
+    { "id": "bio-short", "label": "Short · about 40 words", "text": "Eganathan R, who goes by Eknath, is a software engineer at Zoho, working across mobile and multiplatform development. Eknath is expanding into developer tooling, automation, and the practical use of AI in engineering, volunteers with KUG Chennai, and speaks at developer events." },
+    { "id": "bio-long", "label": "Long · about 85 words", "text": "Eganathan R, who goes by Eknath, is a software engineer at Zoho with a foundation in mobile and multiplatform development. Eknath is expanding into developer tooling, automation, and the practical use of AI in engineering, and builds tools such as command centers and reusable scripts that leave more room for engineering decisions. Eknath writes about architecture, multiplatform development and AI-assisted workflows on MangoDriod (md.eknath.dev), is part of the KUG Chennai core team, and spoke at DevFest Chennai 2025 about finding purpose in the age of AI." }
+  ],
+  "facts": [
+    ["Name", "Eganathan R"],
+    ["Goes by", "Eknath"],
+    ["Role", "Software Engineer at Zoho"],
+    ["Focus", "Mobile and multiplatform development, developer tooling, AI-assisted engineering"],
+    ["Community", "KUG Chennai (Kotlin User Group) core team and volunteer"],
+    ["Speaking", "DevFest Chennai 2025, “A solutionist mindset”"],
+    ["Writing", "MangoDriod, at md.eknath.dev"],
+    ["Contact", "mail@eknath.dev"]
+  ],
+  "topics": [
+    { "title": "Finding purpose in the age of AI", "text": "The DevFest Chennai 2025 talk: how we think about our work as the tools around us change.", "url": "https://md.eknath.dev/posts/software-development/devfest2025-solutionist-mindset-talk/" },
+    { "title": "Seeing software through abstraction", "text": "Zooming out from technologies to responsibilities.", "url": "https://md.eknath.dev/posts/software-development/seeing-software-through-abstraction/" },
+    { "title": "A command center for AI-assisted engineering", "text": "Keeping codebases, decisions and agents in one view.", "url": "https://md.eknath.dev/posts/software-development/ai-command-center-expriment/" },
+    { "title": "Why are we still writing backends from scratch?", "text": "Protocols, REST's hierarchy, and a backend engine built from definitions.", "url": "https://md.eknath.dev/posts/software-development/why-are-we-still-writing-backends-from-scratch/" },
+    { "title": "NoCodeREST: the small decisions that make a backend usable", "text": "A full design write-up of an archived prototype.", "url": "https://md.eknath.dev/posts/software-development/nocoderest-the-small-decisions-that-make-a-backend-usable/" }
+  ],
+  "assets": [
+    { "file": "images/profile.jpg", "name": "Portrait", "note": "JPEG, 399 × 399. Need a larger file? Ask by email." },
+    { "file": "images/icons/favicon.svg", "name": "Logo mark (SVG)", "note": "The “e.” monogram, scalable." },
+    { "file": "images/icons/favicon-192x192.png", "name": "Logo mark (PNG)", "note": "192 × 192." },
+    { "file": "images/social-card.png", "name": "Social card", "note": "PNG, 1200 × 630, for link previews." }
+  ],
+  "brand": {
+    "colors": [
+      ["Blue", "#3b5cdb", "Buttons and marks"],
+      ["Soft blue", "#9db8ff", "Accent on dark"],
+      ["Deep blue", "#315efb", "Accent on light"],
+      ["Night", "#0d1422", "Dark background"],
+      ["Paper", "#f5f7fa", "Light background"]
+    ],
+    "fonts": ["Manrope (headings)", "DM Sans (text)"]
+  },
+  "links": [
+    ["Website", "https://eknath.dev/"],
+    ["Blog · MangoDriod", "https://md.eknath.dev/"],
+    ["Projects", "https://projects.eknath.dev/"],
+    ["QuickRef", "https://qref.eknath.dev/"],
+    ["GitHub", "https://github.com/Eganathan"],
+    ["LinkedIn", "https://www.linkedin.com/in/eganathan/"],
+    ["X", "https://x.com/eknath_dev"],
+    ["Stack Overflow", "https://stackoverflow.com/users/6462865/eknath"],
+    ["Google Developer profile", "https://g.dev/eknath"]
+  ]
+}

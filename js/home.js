@@ -78,13 +78,21 @@
     });
     selectRole(roleButtons[0]);
   }
-  const copy = document.querySelector('.copy-email');
+  // Copy buttons: the contact email on the landing page, and the bios and email on the press kit.
   const copyStatus = document.querySelector('.copy-status');
-  if (copy && navigator.clipboard?.writeText) {
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText('mail@eknath.dev'); copyStatus.textContent = 'Email copied'; }
-      catch { copyStatus.textContent = 'Couldn’t copy. Use the email link instead.'; }
+  if (navigator.clipboard?.writeText) {
+    document.querySelectorAll('.copy-email').forEach(button => {
+      button.hidden = false;
+      const label = button.textContent;
+      button.addEventListener('click', async () => {
+        const text = button.dataset.copyText || 'mail@eknath.dev';
+        try {
+          await navigator.clipboard.writeText(text);
+          button.textContent = 'Copied';
+          if (copyStatus) copyStatus.textContent = 'Copied to the clipboard';
+        } catch { if (copyStatus) copyStatus.textContent = 'Couldn’t copy. Select the text instead.'; }
+        setTimeout(() => { button.textContent = label; }, 1600);
+      });
     });
   }
   const strip = document.querySelector('.blog-strip');

@@ -12,11 +12,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{siteUrl}}">
   <meta property="og:image" content="{{siteImage}}">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{pageTitle}}">
   <meta name="twitter:description" content="{{metaDescription}}">
   <meta name="twitter:image" content="{{siteImage}}">
-  <meta property="og:image:alt" content="Eganathan R (Eknath)">
+  <meta property="og:image:alt" content="Eganathan R (Eknath), software engineer at Zoho">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Eknath">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg?v=4">
@@ -30,10 +32,10 @@
   <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="./js/ek-theme-preference.js?v=shared-theme-2"></script>
   <link rel="stylesheet" href="./css/ek-tokens.css?v=shared-tokens-2">
-  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/home.css?v={{homeCssHash}}">
   <link rel="stylesheet" href="./css/ek-header.css?v=shared-header-4">
   <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"https://*.eknath.dev/*"},"eagerness":"moderate"},{"where":{"href_matches":"https://eknath.dev/*"},"eagerness":"moderate"}]}</script>
-  <script src="./js/home.js?v=shared-header-4" defer></script>
+  <script src="./js/home.js?v={{homeJsHash}}" defer></script>
   <script type="application/ld+json">{{structuredData}}</script>
   <!-- Analytics loads after the page is idle so it never competes with first paint; the pageview is queued meanwhile. -->
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-L8QX9CGTHF");addEventListener("load",function(){var go=function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-L8QX9CGTHF";document.head.appendChild(s)};"requestIdleCallback"in window?requestIdleCallback(go,{timeout:4000}):setTimeout(go,2500)});</script>
@@ -62,6 +64,7 @@
         <figcaption>{{portraitCaption}}</figcaption>
       </figure>
     </section>
+    <section class="glance" aria-label="At a glance"><ul><li><strong>Zoho</strong><span>Software engineer</span></li><li><strong>Mobile &amp; multiplatform</strong><span>Where I started, and still build</span></li><li><strong>KUG Chennai</strong><span>Core team and volunteer</span></li><li><strong>DevFest Chennai 2025</strong><span>Speaker</span></li></ul></section>
     <section class="role-explorer" aria-labelledby="roles-title">
       <div class="section-heading"><div><p class="section-label">Work & community</p><h2 id="roles-title">A few sides of me.</h2></div></div>
       <div class="role-layout">
@@ -85,13 +88,14 @@
       <section aria-labelledby="projects-title"><div class="collection-heading"><h2 id="projects-title">Projects & experiments</h2><a href="https://projects.eknath.dev/">View all</a></div><ul data-recent="projects">{{projectItems}}</ul></section>
       <section aria-labelledby="quickref-title"><div class="collection-heading"><h2 id="quickref-title">Quick references</h2><a href="https://qref.eknath.dev/">View all</a></div><ul data-recent="quickref">{{quickrefItems}}</ul></section>
     </div>
-    <section class="contact" aria-labelledby="contact-title"><p class="section-label">Engineering · Community · Speaking</p><h2 id="contact-title">{{contactHeading}}</h2><p>{{contactDescription}}</p><div class="contact-actions"><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" data-contact="Send me a message">Send a message</a><a href="mailto:mail@eknath.dev">mail@eknath.dev</a><button type="button" class="copy-email" hidden>Copy email</button><span class="copy-status" role="status" aria-live="polite"></span></div></section>
+    <section class="support-band" id="support" aria-labelledby="support-title"><div><p class="section-label">Support</p><h2 id="support-title">Found something useful?</h2><p>The articles, project write-ups and quick references here are free to read and have no ads. If one saved you time, you can say thanks with a small contribution. It is entirely optional, takes a minute through Buy Me a Coffee, and helps me keep writing and building.</p></div><a class="button support-button" href="https://www.buymeacoffee.com/eknath" target="_blank" rel="noopener noreferrer" aria-label="Support my work, via Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5 17.8 5 19.7 8.4 18.1 11.8 16 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Support my work</span></a></section>
+    <section class="contact" aria-labelledby="contact-title"><p class="section-label">Engineering · Community · Speaking</p><h2 id="contact-title">{{contactHeading}}</h2><p>{{contactDescription}}</p><div class="contact-actions"><a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" data-contact="Send me a message">Send a message</a><a href="mailto:mail@eknath.dev">mail@eknath.dev</a><a class="press-link" href="./press/">Press kit: bios, photo and logo</a><button type="button" class="copy-email" hidden>Copy email</button><span class="copy-status" role="status" aria-live="polite"></span></div></section>
   </main>
   <dialog class="contact-dialog" aria-labelledby="contact-dialog-title">
     <div class="dialog-header"><div><h2 id="contact-dialog-title">Let’s talk</h2><p>Your message goes through Google Forms.</p></div><button type="button" class="dialog-close" aria-label="Close contact form" autofocus>Close</button></div>
     <div class="form-frame"><iframe data-src="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform?embedded=true" title="Contact Eknath through Google Forms" width="640" height="965" referrerpolicy="strict-origin-when-cross-origin">Loading…</iframe></div>
     <p class="form-fallback">If Google asks you to sign in or the embed doesn’t load, <a href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" target="_blank" rel="noopener noreferrer">Open the form in a new tab</a>.</p>
   </dialog>
-  <footer class="wrap"><span>{{name}} · {{nickname}}</span><a class="thanks" href="https://www.buymeacoffee.com/eknath" target="_blank" rel="noopener noreferrer" aria-label="Say thanks (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5 17.8 5 19.7 8.4 18.1 11.8 16 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Thanks</span></a><a href="https://github.com/Eganathan/EK-LandingPage">View source</a><a href="#intro-title">Back to top</a></footer>
+  <footer class="wrap"><span>{{name}} · {{nickname}}</span><a class="thanks" href="https://www.buymeacoffee.com/eknath" target="_blank" rel="noopener noreferrer" title="Support my work: everything here is free. Opens Buy Me a Coffee." aria-label="Support my work, via Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5 17.8 5 19.7 8.4 18.1 11.8 16 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Support my work</span></a><a href="./press/">Press kit</a><a href="https://github.com/Eganathan/EK-LandingPage">View source</a><a href="#intro-title">Back to top</a></footer>
 </body>
 </html>

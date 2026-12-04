@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Press kit · {{name}} ({{nickname}})</title>
+  <meta name="description" content="Bios, facts, photo, logo and links for writing about or inviting {{name}} ({{nickname}}). Copy, download, use.">
+  <link rel="canonical" href="{{siteUrl}}press/">
+  <meta property="og:title" content="Press kit · {{name}} ({{nickname}})">
+  <meta property="og:description" content="Bios, facts, photo, logo and links, ready to copy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{siteUrl}}press/">
+  <meta property="og:image" content="{{socialImage}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{socialImage}}">
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32x32.png?v=4">
+  <link rel="shortcut icon" href="../favicon.ico?v=4">
+  <link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png?v=4">
+  <meta name="theme-color" content="#0d1422" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+  <link rel="preload" href="../fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../js/ek-theme-preference.js?v=shared-theme-2"></script>
+  <link rel="stylesheet" href="../css/ek-tokens.css?v=shared-tokens-2">
+  <link rel="stylesheet" href="../css/home.css?v={{homeCssHash}}">
+  <link rel="stylesheet" href="../css/ek-header.css?v=shared-header-4">
+  <script src="../js/home.js?v={{homeJsHash}}" defer></script>
+</head>
+<body>
+  {{siteHeader}}
+  <main id="main" class="wrap press">
+    <header class="press-head">
+      <p class="section-label">Press kit</p>
+      <h1>{{name}}<span>You can call me <em>{{nickname}}.</em></span></h1>
+      <p class="intro">Everything needed to write about, introduce or invite me, in one place. Copy a bio, grab a photo, use it anywhere. A machine-readable copy is at <a href="./press.json">press.json</a>.</p>
+      <div class="hero-actions"><a class="button" href="mailto:mail@eknath.dev">mail@eknath.dev</a><button type="button" class="copy-email" data-copy-text="mail@eknath.dev" hidden>Copy email</button><span class="copy-status" role="status" aria-live="polite"></span></div>
+    </header>
+    <section class="press-block" aria-labelledby="p-bios"><div class="section-heading"><div><p class="section-label">Introduce me</p><h2 id="p-bios">Bios, at three lengths.</h2></div></div>
+      <div class="bio-list">{{bios}}</div>
+    </section>
+    <section class="press-block" aria-labelledby="p-facts"><div class="section-heading"><div><p class="section-label">Quick facts</p><h2 id="p-facts">At a glance.</h2></div></div>
+      <dl class="facts">{{facts}}</dl>
+    </section>
+    <section class="press-block" aria-labelledby="p-topics"><div class="section-heading"><div><p class="section-label">Talks and writing</p><h2 id="p-topics">Topics I can talk about.</h2></div></div>
+      <ul class="topic-list">{{topics}}</ul>
+    </section>
+    <section class="press-block" aria-labelledby="p-assets"><div class="section-heading"><div><p class="section-label">Downloads</p><h2 id="p-assets">Photo and logo.</h2></div></div>
+      <ul class="asset-grid">{{assets}}</ul>
+    </section>
+    <section class="press-block" aria-labelledby="p-brand"><div class="section-heading"><div><p class="section-label">Brand</p><h2 id="p-brand">Colour and type.</h2></div></div>
+      <ul class="swatches">{{swatches}}</ul>
+      <p class="brand-fonts">Typefaces: {{fonts}}.</p>
+    </section>
+    <section class="press-block" aria-labelledby="p-links"><div class="section-heading"><div><p class="section-label">Elsewhere</p><h2 id="p-links">Where to find me.</h2></div></div>
+      <ul class="link-list">{{links}}</ul>
+    </section>
+  </main>
+  <footer class="wrap"><span>{{name}} · {{nickname}}</span><a class="thanks" href="https://www.buymeacoffee.com/eknath" target="_blank" rel="noopener noreferrer" title="Support my work: everything here is free. Opens Buy Me a Coffee." aria-label="Support my work, via Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5 17.8 5 19.7 8.4 18.1 11.8 16 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Support my work</span></a><a href="../">Home</a></footer>
+</body>
+</html>

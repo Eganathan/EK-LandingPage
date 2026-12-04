@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -9,10 +10,11 @@ if (!['https:', 'http:'].includes(siteUrl.protocol)) throw new Error('SITE_URL m
 siteUrl.search = ''; siteUrl.hash = '';
 if (!siteUrl.pathname.endsWith('/')) siteUrl.pathname += '/';
 const publicUrl = siteUrl.href;
-const publicImage = new URL('images/profile.jpg', siteUrl).href;
+const publicImage = new URL('images/social-card.png', siteUrl).href;
 const profile = JSON.parse(await readFile(path.join(root, 'data/profile.json'), 'utf8'));
 const landing = JSON.parse(await readFile(path.join(root, 'data/landing.json'), 'utf8'));
 const recent = JSON.parse(await readFile(path.join(root, 'data/recent.json'), 'utf8'));
+const press = JSON.parse(await readFile(path.join(root, 'data/press.json'), 'utf8'));
 const rawRedirects = JSON.parse(await readFile(path.join(root, 'data/redirects.json'), 'utf8'));
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const items = (list, origin, compact = false) => (list || []).filter(item => new URL(item.url).origin === origin).map(item => {
@@ -24,10 +26,30 @@ const items = (list, origin, compact = false) => (list || []).filter(item => new
 const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: profile.name, description: profile.shortBio, alternateName: profile.nickname, url: publicUrl, image: publicImage, jobTitle: profile.jobTitle, worksFor: { '@type': 'Organization', name: profile.organisation }, knowsAbout: profile.interests, sameAs: [profile.linkedin, 'https://github.com/Eganathan', 'https://x.com/eknath_dev', 'https://stackoverflow.com/users/6462865/eknath', 'https://g.dev/eknath'] }).replace(/</g, '\\u003c');
 const siteHeader = await readFile(path.join(root, 'src/partials/header.html'), 'utf8');
 const values = { siteHeader, ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev', true), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev', true) };
+const hash = async file => createHash('md5').update(await readFile(path.join(root, file))).digest('hex').slice(0, 8);
+values.homeCssHash = await hash('css/home.css'); values.homeJsHash = await hash('js/home.js');
 const template = await readFile(path.join(root, 'src/index.html'), 'utf8');
 const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in values)) throw new Error(`Unknown template field ${key}`); return values[key]; });
 
-const reservedTopLevel = new Set(['css', 'js', 'images', 'fonts', 'webfonts', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'index.html', '404.html']);
+// Press kit: /press/ plus a machine-readable press.json.
+const attr = escape;
+const pressValues = {
+  ...values,
+  siteHeader: siteHeader.replace(/href="\.\/"/g, 'href="../"').replace('aria-current="page"', ''),
+  socialImage: escape(publicImage),
+  bios: press.bios.map(b => `<article class="bio"><div class="bio-top"><h3>${escape(b.label)}</h3><button type="button" class="copy-email" data-copy-text="${attr(b.text)}" hidden>Copy</button></div><p id="${escape(b.id)}">${escape(b.text)}</p></article>`).join(''),
+  facts: press.facts.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join(''),
+  topics: press.topics.map(t => `<li><a href="${escape(t.url)}"><h3>${escape(t.title)}</h3><p>${escape(t.text)}</p></a></li>`).join(''),
+  assets: press.assets.map(a => `<li><a class="asset" href="../${escape(a.file)}" download><span class="asset-thumb"><img src="../${escape(a.file)}" alt="" loading="lazy"></span><span><strong>${escape(a.name)}</strong><small>${escape(a.note)}</small></span></a></li>`).join(''),
+  swatches: press.brand.colors.map(([n, hex, use]) => `<li><span class="swatch" style="background:${escape(hex)}"></span><strong>${escape(n)}</strong><code>${escape(hex)}</code><small>${escape(use)}</small></li>`).join(''),
+  fonts: press.brand.fonts.map(escape).join(' and '),
+  links: press.links.map(([n, u]) => `<li><a href="${escape(u)}">${escape(n)}<span>${escape(u.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</span></a></li>`).join(''),
+};
+const pressTemplate = await readFile(path.join(root, 'src/press.html'), 'utf8');
+const pressHtml = pressTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in pressValues)) throw new Error(`Unknown press field ${key}`); return pressValues[key]; });
+const pressJson = { name: profile.name, nickname: profile.nickname, role: profile.role, tagline: profile.tagline, url: publicUrl, email: 'mail@eknath.dev', bios: Object.fromEntries(press.bios.map(b => [b.id.replace('bio-', ''), b.text])), facts: Object.fromEntries(press.facts), links: Object.fromEntries(press.links), assets: press.assets.map(a => ({ name: a.name, url: new URL(a.file, siteUrl).href })) };
+
+const reservedTopLevel = new Set(['press', 'css', 'js', 'images', 'fonts', 'webfonts', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'index.html', '404.html']);
 const redirects = Object.create(null);
 for (const [rawSlug, target] of Object.entries(rawRedirects)) {
   const slug = String(rawSlug).replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -74,9 +96,12 @@ await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await writeFile(path.join(output, 'index.html'), html);
 await writeFile(path.join(output, '.nojekyll'), '');
+await mkdir(path.join(output, 'press'), { recursive: true });
+await writeFile(path.join(output, 'press/index.html'), pressHtml);
+await writeFile(path.join(output, 'press/press.json'), JSON.stringify(pressJson, null, 2) + '\n');
 await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', siteUrl).href}\n`);
-await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl)}</loc></url></urlset>\n`);
-await writeFile(path.join(output, 'llms.txt'), `# ${profile.name} (${profile.nickname})\n\n> ${profile.metaDescription}\n\n${profile.shortBio}\n\n## Website\n\n- [Profile](${publicUrl})\n- [Blog](https://md.eknath.dev/): Engineering articles and notes.\n- [Projects](https://projects.eknath.dev/): Projects and experiments.\n- [QuickRef](https://qref.eknath.dev/): Developer references.\n- [GitHub](https://github.com/Eganathan)\n- [LinkedIn](${profile.linkedin})\n`);
+await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl)}</loc></url><url><loc>${escape(publicUrl + 'press/')}</loc></url></urlset>\n`);
+await writeFile(path.join(output, 'llms.txt'), `# ${profile.name} (${profile.nickname})\n\n> ${profile.metaDescription}\n\n${profile.shortBio}\n\n## Website\n\n- [Profile](${publicUrl})\n- [Blog](https://md.eknath.dev/): Engineering articles and notes.\n- [Projects](https://projects.eknath.dev/): Projects and experiments.\n- [QuickRef](https://qref.eknath.dev/): Developer references.\n- [Press kit](${publicUrl}press/): Bios, facts, photo and logo.\n- [GitHub](https://github.com/Eganathan)\n- [LinkedIn](${profile.linkedin})\n`);
 
 for (const [slug, targetUrl] of Object.entries(redirects)) {
   const targetDir = path.join(output, slug);
