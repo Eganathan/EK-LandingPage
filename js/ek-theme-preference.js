@@ -23,6 +23,13 @@
   };
   const apply = theme => {
     if (document.documentElement.dataset.theme === theme) return;
+    // Cross-fade colours when the visitor switches theme after the page has loaded (not on first paint).
+    if (document.readyState !== 'loading' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const root = document.documentElement;
+      root.classList.add('ek-theme-animating');
+      clearTimeout(apply.timer);
+      apply.timer = setTimeout(() => root.classList.remove('ek-theme-animating'), 600);
+    }
     document.documentElement.dataset.theme = theme;
     window.dispatchEvent(new Event('ek-theme-change'));
   };
