@@ -115,22 +115,40 @@ for (const [slug, targetUrl] of Object.entries(redirects)) {
   await writeFile(path.join(targetDir, 'index.html'), pageHtml);
 }
 
+// 404.html is two things. A known short link (eknath.dev/gh and so on) redirects at once, before anything is drawn. Any other
+// address is a real "page not found": the common 404 page (shared with the other sites), not a silent redirect to the home page.
 const notFoundScript = [
   `const redirects=${safeJson(redirects)};`,
   `const basePath=${safeJson(siteUrl.pathname)};`,
-  `const homeUrl=${safeJson(publicUrl)};`,
   `const rawPath=window.location.pathname;`,
   `const relPath=rawPath.startsWith(basePath)?rawPath.slice(basePath.length):rawPath;`,
   `const slug=relPath.replace(/^\\/+|\\/+$/g,'').toLowerCase();`,
-  `const target=Object.prototype.hasOwnProperty.call(redirects,slug)?redirects[slug]:homeUrl;`,
-  `window.location.replace(target);`,
+  `if(Object.prototype.hasOwnProperty.call(redirects,slug)){document.documentElement.style.visibility='hidden';window.location.replace(redirects[slug]);}`,
 ].join('');
-const notFoundHtml = redirectShell({
-  title: `Redirecting · ${profile.name} (${profile.nickname})`,
-  headMeta: `<noscript><meta http-equiv="refresh" content="0; url=${escape(publicUrl)}"></noscript>`,
-  bodyContent: `<p>Redirecting…</p><p><a href="${escape(publicUrl)}">Return to ${escape(siteUrl.host)}</a></p>`,
-  script: notFoundScript,
-});
+const notFoundContent = (await readFile(path.join(root, 'src/partials/404-content.html'), 'utf8')).replaceAll('{{homeUrl}}', escape(publicUrl));
+const notFoundHtml = `<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <title>Page not found · ${escape(profile.name)} (${escape(profile.nickname)})</title>
+  <link rel="icon" type="image/svg+xml" href="${escape(new URL('images/icons/favicon.svg', siteUrl).href)}">
+  <script src="${escape(new URL('js/ek-theme-preference.js', siteUrl).href)}"></script>
+  <link rel="stylesheet" href="${escape(new URL('css/ek-tokens.css', siteUrl).href)}">
+  <link rel="stylesheet" href="${escape(new URL('css/ek-theme.css', siteUrl).href)}">
+  <link rel="stylesheet" href="${escape(new URL('css/ek-header.css', siteUrl).href)}">
+  <script>${notFoundScript}</script>
+</head>
+<body>
+  ${siteHeader.replace(/href="\.\/"/g, `href="${escape(publicUrl)}"`).replace('aria-current="page"', '')}
+  <main id="main" class="shell">${notFoundContent}</main>
+  <script src="${escape(new URL('js/ek-theme.js', siteUrl).href)}" defer></script>
+  <script src="${escape(new URL('js/ek-404.js', siteUrl).href)}" defer></script>
+</body>
+</html>
+`;
 await writeFile(path.join(output, '404.html'), notFoundHtml);
 
 // Explicit public assets only: PHP endpoints, deployment scripts and source stay out.
