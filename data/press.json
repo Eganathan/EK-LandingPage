@@ -2,7 +2,7 @@
   "bios": [
     { "id": "bio-line", "label": "One line", "text": "Eganathan R (Eknath) is a software engineer at Zoho working across mobile and multiplatform development." },
     { "id": "bio-short", "label": "Short · about 40 words", "text": "Eganathan R, who goes by Eknath, is a software engineer at Zoho, working across mobile and multiplatform development. Eknath is expanding into developer tooling, automation, and the practical use of AI in engineering, is part of the Kotlin User Group Chennai team, and speaks at developer events." },
-    { "id": "bio-long", "label": "Long · about 85 words", "text": "Eganathan R, who goes by Eknath, is a software engineer at Zoho with a foundation in mobile and multiplatform development. Eknath is expanding into developer tooling, automation, and the practical use of AI in engineering, and builds tools such as command centers and reusable scripts that leave more room for engineering decisions. Eknath writes about architecture, multiplatform development and AI-assisted workflows on MangoDriod (md.eknath.dev), is part of the Kotlin User Group Chennai team, and spoke at DevFest Chennai 2025 about finding purpose in the age of AI." }
+    { "id": "bio-long", "label": "Long · about 85 words", "text": "Eganathan R, who goes by Eknath, is a software engineer at Zoho with a foundation in mobile and multiplatform development. Eknath is expanding into developer tooling, automation, and the practical use of AI in engineering, and builds tools such as command centers and reusable scripts that leave more room for engineering decisions. Eknath writes about architecture, multiplatform development and AI-assisted workflows on the blog at md.eknath.dev, is part of the Kotlin User Group Chennai team, and spoke at DevFest Chennai 2025 about finding purpose in the age of AI." }
   ],
   "facts": [
     ["Name", "Eganathan R"],
@@ -11,7 +11,7 @@
     ["Focus", "Mobile and multiplatform development, developer tooling, AI-assisted engineering"],
     ["Community", "Part of the Kotlin User Group Chennai team: hosting events, following Kotlin, spreading the word"],
     ["Speaking", "DevFest Chennai 2025, “A solutionist mindset”"],
-    ["Writing", "MangoDriod, at md.eknath.dev"],
+    ["Writing", "The blog, at md.eknath.dev"],
     ["Contact", "mail@eknath.dev"]
   ],
   "topics": [
@@ -39,7 +39,7 @@
   },
   "links": [
     ["Website", "https://eknath.dev/"],
-    ["Blog · MangoDriod", "https://md.eknath.dev/"],
+    ["Blog", "https://md.eknath.dev/"],
     ["Projects", "https://projects.eknath.dev/"],
     ["QuickRef", "https://qref.eknath.dev/"],
     ["GitHub", "https://github.com/Eganathan"],
