@@ -86,12 +86,7 @@
       const label = button.textContent;
       button.addEventListener('click', async () => {
         const text = button.dataset.copyText || 'mail@eknath.dev';
-        try {
-          await navigator.clipboard.writeText(text);
-          button.textContent = 'Copied';
-          if (copyStatus) copyStatus.textContent = 'Copied to the clipboard';
-        } catch { if (copyStatus) copyStatus.textContent = 'Couldn’t copy. Select the text instead.'; }
-        setTimeout(() => { button.textContent = label; }, 1600);
+        await window.ekCopy(text, { button, done: 'Email address copied' });
       });
     });
   }
