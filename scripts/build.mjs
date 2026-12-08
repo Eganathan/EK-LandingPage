@@ -27,7 +27,7 @@ const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@type
 const siteHeader = await readFile(path.join(root, 'src/partials/header.html'), 'utf8');
 const values = { siteHeader, ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev', true), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev', true) };
 const hash = async file => createHash('md5').update(await readFile(path.join(root, file))).digest('hex').slice(0, 8);
-values.componentsHash = await hash('css/ek-components.css'); values.homeCssHash = await hash('css/home.css'); values.homeJsHash = await hash('js/home.js');
+values.componentsHash = await hash('css/ek-components.css'); values.homeCssHash = await hash('css/home.css'); values.homeJsHash = await hash('js/home.js'); values.searchJsHash = await hash('js/ek-search.js');
 const template = await readFile(path.join(root, 'src/index.html'), 'utf8');
 const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in values)) throw new Error(`Unknown template field ${key}`); return values[key]; });
 
@@ -145,6 +145,7 @@ const notFoundHtml = `<!doctype html>
   ${siteHeader.replace(/href="\.\/"/g, `href="${escape(publicUrl)}"`).replace('aria-current="page"', '')}
   <main id="main" class="shell">${notFoundContent}</main>
   <script src="${escape(new URL('js/ek-theme.js', siteUrl).href)}" defer></script>
+  <script src="${escape(new URL('js/ek-search.js', siteUrl).href)}" defer></script>
   <script src="${escape(new URL('js/ek-404.js', siteUrl).href)}" defer></script>
 </body>
 </html>
