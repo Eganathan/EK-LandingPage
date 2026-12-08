@@ -1,50 +1,50 @@
 {
   "blog": [
     {
+      "title": "Keel: My Command Center, With the Rules Enforced",
+      "url": "https://md.eknath.dev/posts/software-development/keel-from-folder-of-markdown-to-a-workspace-agents-can-trust/",
+      "description": "My Command Center was a folder of Markdown for months. Keel is the same idea with the rules checked by software, and the Command Center now runs on it.",
+      "date": "2026-12-06"
+    },
+    {
+      "title": "NoCodeREST: The Small Decisions That Make a Generated Backend Usable",
+      "url": "https://md.eknath.dev/posts/software-development/nocoderest-the-small-decisions-that-make-a-backend-usable/",
+      "description": "A field guide to a no-code REST backend prototype: the idea, the data model, publishing, access control, reliability rules, console UX and AI-agent tooling, and …",
+      "date": "2026-12-03"
+    },
+    {
       "title": "Why Are We Still Writing Backends from Scratch?",
       "url": "https://md.eknath.dev/posts/software-development/why-are-we-still-writing-backends-from-scratch/",
       "description": "Every new project starts with the same exhausting plumbing. What if we mapped the protocol landscape, embraced REST's hierarchical clarity, and built an engine …",
       "date": "2026-11-22"
-    },
-    {
-      "title": "Seeing Software Through Abstraction",
-      "url": "https://md.eknath.dev/posts/software-development/seeing-software-through-abstraction/",
-      "description": "A reflection on zooming out from technologies to responsibilities, and bringing our own experience and care to what we build.",
-      "date": "2026-11-15"
-    },
-    {
-      "title": "The Silent Anchor: Reflections on Work Ethics in the Modern Workplace",
-      "url": "https://md.eknath.dev/posts/personal/work-ethics-at-workplace/",
-      "description": "Moving beyond performative diligence and hero culture toward quiet reliability, craftsmanship, and an uncompromised internal compass.",
-      "date": "2026-09-16"
     }
   ],
   "projects": [
     {
-      "title": "Tazk - Personal Task Management Tool",
-      "url": "https://projects.eknath.dev/projects/tazk/",
-      "description": "A comprehensive personal task management platform with group organization, timers, and detailed task notes",
-      "date": "2025-10-09"
+      "title": "Tools - Open a link, see the answer",
+      "url": "https://projects.eknath.dev/projects/tools/",
+      "description": "21 small tools (checklist, charts, diagrams, a palette, a report) that fill themselves in from a link. A person opens the link; an AI agent builds it. Every …",
+      "date": "2026-12-07"
     },
     {
-      "title": "Stickylets - Java Swing Sticky Notes App",
-      "url": "https://projects.eknath.dev/projects/stickylets/",
-      "description": "A desktop sticky notes application built with Java Swing and MySQL, featuring search functionality and markdown parsing",
-      "date": "2025-10-09"
+      "title": "QuickRef - Cheatsheets, Skills and a Trove",
+      "url": "https://projects.eknath.dev/projects/quickref/",
+      "description": "One site for three kinds of reference: cheatsheets to look things up, skills to follow step by step, and a trove of other people's work worth coming back to. …",
+      "date": "2026-12-07"
     }
   ],
   "quickref": [
     {
-      "title": "CocoaPods",
-      "url": "https://qref.eknath.dev/tools/cocoapods/",
-      "description": "Dependency manager for Swift and Objective-C Cocoa projects, simplifying the integration of third-party libraries.",
-      "date": "2026-04-08"
+      "title": "Aliasly",
+      "url": "https://qref.eknath.dev/tools/aliasly/",
+      "description": "Cheatsheet for Aliasly (al): short names for long commands, with parameters, profiles and git sync.",
+      "date": "2026-12-08"
     },
     {
-      "title": "KiCad",
-      "url": "https://qref.eknath.dev/tools/kicad/",
-      "description": "A free and open-source software suite for electronic design automation (EDA).",
-      "date": "2025-09-03"
+      "title": "Working with AI: 7 Durable Skills",
+      "url": "https://qref.eknath.dev/ai/working-with-ai/",
+      "description": "Seven habits for working with AI that outlast any one tool: know it, ask sharper questions, collaborate, verify, synthesize, make the calls, and keep what is …",
+      "date": "2026-12-07"
     }
   ]
 }
