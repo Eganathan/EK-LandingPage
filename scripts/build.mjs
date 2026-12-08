@@ -27,7 +27,7 @@ const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@type
 const siteHeader = await readFile(path.join(root, 'src/partials/header.html'), 'utf8');
 const values = { siteHeader, ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev', true), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev', true) };
 const hash = async file => createHash('md5').update(await readFile(path.join(root, file))).digest('hex').slice(0, 8);
-values.homeCssHash = await hash('css/home.css'); values.homeJsHash = await hash('js/home.js');
+values.componentsHash = await hash('css/ek-components.css'); values.homeCssHash = await hash('css/home.css'); values.homeJsHash = await hash('js/home.js');
 const template = await readFile(path.join(root, 'src/index.html'), 'utf8');
 const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in values)) throw new Error(`Unknown template field ${key}`); return values[key]; });
 
@@ -37,7 +37,7 @@ const pressValues = {
   ...values,
   siteHeader: siteHeader.replace(/href="\.\/"/g, 'href="../"').replace('aria-current="page"', ''),
   socialImage: escape(publicImage),
-  bios: press.bios.map(b => `<article class="bio"><div class="bio-top"><h3>${escape(b.label)}</h3><button type="button" class="copy-email" data-copy-text="${attr(b.text)}" hidden>Copy</button></div><p id="${escape(b.id)}">${escape(b.text)}</p></article>`).join(''),
+  bios: press.bios.map(b => `<article class="bio"><div class="bio-top"><h3>${escape(b.label)}</h3><button type="button" class="ek-btn ek-btn-sm copy-email" data-copy-text="${attr(b.text)}" hidden>Copy</button></div><p id="${escape(b.id)}">${escape(b.text)}</p></article>`).join(''),
   facts: press.facts.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join(''),
   topics: press.topics.map(t => `<li><a href="${escape(t.url)}"><h3>${escape(t.title)}</h3><p>${escape(t.text)}</p></a></li>`).join(''),
   assets: press.assets.map(a => `<li><a class="asset" href="../${escape(a.file)}" download><span class="asset-thumb"><img src="../${escape(a.file)}" alt="" loading="lazy"></span><span><strong>${escape(a.name)}</strong><small>${escape(a.note)}</small></span></a></li>`).join(''),

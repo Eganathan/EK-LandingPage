@@ -25,6 +25,7 @@
   <script src="../js/ek-theme-preference.js?v=shared-theme-2"></script>
   <link rel="stylesheet" href="../css/ek-tokens.css?v=shared-tokens-2">
   <link rel="stylesheet" href="../css/home.css?v={{homeCssHash}}">
+  <link rel="stylesheet" href="../css/ek-components.css?v={{componentsHash}}">
   <link rel="stylesheet" href="../css/ek-header.css?v=shared-header-4">
   <script src="../js/ek-feedback.js?v=feedback-1" defer></script>
   <script src="../js/home.js?v={{homeJsHash}}" defer></script>
@@ -36,7 +37,7 @@
       <p class="section-label">Press kit</p>
       <h1>{{name}}<span>You can call me <em>{{nickname}}.</em></span></h1>
       <p class="intro">Everything needed to write about, introduce or invite me, in one place. Copy a bio, grab a photo, use it anywhere. A machine-readable copy is at <a href="./press.json">press.json</a>.</p>
-      <div class="hero-actions"><a class="button" href="mailto:mail@eknath.dev">mail@eknath.dev</a><button type="button" class="copy-email" data-copy-text="mail@eknath.dev" hidden>Copy email</button><span class="copy-status" role="status" aria-live="polite"></span></div>
+      <div class="hero-actions"><a class="ek-btn ek-btn-primary ek-btn-lg" href="mailto:mail@eknath.dev">mail@eknath.dev</a><button type="button" class="ek-btn copy-email" data-copy-text="mail@eknath.dev" hidden>Copy email</button><span class="copy-status" role="status" aria-live="polite"></span></div>
     </header>
     <section class="press-block" aria-labelledby="p-bios"><div class="section-heading"><div><p class="section-label">Introduce me</p><h2 id="p-bios">Bios, at three lengths.</h2></div></div>
       <div class="bio-list">{{bios}}</div>
