@@ -1,0 +1,14 @@
+{
+  "label": "More from me",
+  "heading": "Other tools and places.",
+  "intro": "Everything that is not in the top bar, in one place.",
+  "items": [
+    { "name": "Hopper", "url": "https://hop.eknath.dev/", "text": "Short links on your own domain, kept in a Google Sheet.", "kind": "Tool" },
+    { "name": "Aliasly", "url": "https://aliasly.eknath.dev/", "text": "Give long terminal commands short names, with parameters, profiles and sync. For macOS and Linux.", "kind": "Tool" },
+    { "name": "Keel", "url": "https://keel.eknath.dev/", "text": "A shared memory and rulebook for you and your AI agents.", "kind": "Tool" },
+    { "name": "Design", "url": "https://design.eknath.dev/", "text": "The shared look of these sites: colours, type and the components they are built from.", "kind": "Design system" },
+    { "name": "Tazk", "url": "https://tazk.eknath.dev/", "text": "A collaborative task manager for groups and projects.", "kind": "Archived project" },
+    { "name": "LinkX", "url": "https://linkx.eknath.dev/", "text": "A personal link library with folders, tags and public sharing.", "kind": "Archived project" },
+    { "name": "Press kit", "url": "./press/", "text": "Bios, photo, logo and brand colours.", "kind": "For press" }
+  ]
+}
