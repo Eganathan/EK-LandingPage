@@ -35,16 +35,16 @@
   ],
   "quickref": [
     {
-      "title": "Aliasly",
-      "url": "https://qref.eknath.dev/tools/aliasly/",
-      "description": "Cheatsheet for Aliasly (al): short names for long commands, with parameters, profiles and git sync.",
-      "date": "2026-12-08"
+      "title": "REST API Spec",
+      "url": "https://qref.eknath.dev/specs/rest-api/",
+      "description": "How to design the REST API of any service and check it afterwards: principles, the decisions every API makes, numbered rules, a checklist and a skeleton to fill …",
+      "date": "2026-12-09"
     },
     {
-      "title": "Working with AI: 7 Durable Skills",
-      "url": "https://qref.eknath.dev/ai/working-with-ai/",
-      "description": "Seven habits for working with AI that outlast any one tool: know it, ask sharper questions, collaborate, verify, synthesize, make the calls, and keep what is …",
-      "date": "2026-12-07"
+      "title": "Table Spec",
+      "url": "https://qref.eknath.dev/specs/table-spec/",
+      "description": "How to design the tables of any service, and how to write them down so they can be checked: principles, the decisions every data model makes, numbered rules, a …",
+      "date": "2026-12-09"
     }
   ]
 }
