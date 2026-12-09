@@ -21,15 +21,15 @@
   ],
   "projects": [
     {
+      "title": "Hopper - Short Links in Your Own Google Sheet",
+      "url": "https://projects.eknath.dev/projects/hopper/",
+      "description": "Short links on your own domain, kept in a Google Sheet. A static site forwards, one Google script reads and writes, and only your Google account can change …",
+      "date": "2026-12-09"
+    },
+    {
       "title": "Tools - Open a link, see the answer",
       "url": "https://projects.eknath.dev/projects/tools/",
       "description": "21 small tools (checklist, charts, diagrams, a palette, a report) that fill themselves in from a link. A person opens the link; an AI agent builds it. Every …",
-      "date": "2026-12-07"
-    },
-    {
-      "title": "QuickRef - Cheatsheets, Skills and a Trove",
-      "url": "https://projects.eknath.dev/projects/quickref/",
-      "description": "One site for three kinds of reference: cheatsheets to look things up, skills to follow step by step, and a trove of other people's work worth coming back to. …",
       "date": "2026-12-07"
     }
   ],
