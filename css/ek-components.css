@@ -1,7 +1,7 @@
 /* Buttons, form fields and menus: the shared kit, edited here and only here. The Hugo sites receive it inside ek-theme.css;
    a page that does not load the whole theme (the landing page) loads this file with ek-tokens.css. */
 /* ---- Buttons and form fields: the shared kit. One button with a few variants, one set of fields. Use these on every site. ---- */
-.ek-btn { display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border:1px solid var(--ek-edge);border-radius:var(--ek-radius-l);background:var(--ek-panel);color:var(--ek-text);font:600 14px/1 var(--ek-font-body,inherit);text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,color .15s ease,transform .15s ease; }
+.ek-btn { display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 14px;border:1px solid var(--ek-border);border-radius:999px;background:var(--ek-panel);color:var(--ek-text);font:600 13px/1 var(--ek-font-body,inherit);text-decoration:none;white-space:nowrap;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,color .15s ease,transform .15s ease; }
 .ek-btn:hover { border-color:var(--ek-accent);background:var(--ek-soft);text-decoration:none; }
 .ek-btn:focus-visible { outline:2px solid var(--ek-accent);outline-offset:2px; }
 .ek-btn:disabled,.ek-btn[aria-disabled=true] { opacity:.4;cursor:not-allowed; }
@@ -12,15 +12,15 @@
 .ek-btn-primary:disabled:hover { background:var(--ek-button-fill);filter:none; }
 .ek-btn-quiet { border-color:transparent;background:none;color:var(--ek-muted); }
 .ek-btn-quiet:hover { border-color:transparent;background:var(--ek-soft);color:var(--ek-text); }
-.ek-btn-sm { height:34px;padding:0 14px;font-size:13px; }
-.ek-btn-lg { height:50px;padding:0 26px;font-size:16px; }
-.ek-btn-icon { width:40px;padding:0; }
-.ek-btn-icon.ek-btn-sm { width:34px; }
+.ek-btn-sm { height:30px;padding:0 11px;font-size:12px; }
+.ek-btn-lg { height:44px;padding:0 22px;font-size:15px; }
+.ek-btn-icon { width:36px;padding:0; }
+.ek-btn-icon.ek-btn-sm { width:30px; }
 .ek-btn-icon svg { width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
 .ek-btns { display:flex;flex-wrap:wrap;align-items:center;gap:8px; }
 .ek-field { min-width:0;margin:0 0 12px;padding:0;border:0; }
 .ek-field > label,.ek-field > legend { display:block;margin:0 0 5px;padding:0;font-size:12px;font-weight:600;color:var(--ek-muted); }
-.ek-input,.ek-select,.ek-textarea { width:100%;padding:12px 16px;border:1px solid var(--ek-field-border);border-radius:var(--ek-radius-s);background:var(--ek-bg);color:var(--ek-text);font:inherit;font-size:15px;line-height:1.4; }
+.ek-input,.ek-select,.ek-textarea { width:100%;padding:8px 11px;border:1px solid var(--ek-field-border);border-radius:10px;background:var(--ek-bg);color:var(--ek-text);font:inherit;font-size:14px;line-height:1.4; }
 .ek-input:focus,.ek-select:focus,.ek-textarea:focus { border-color:var(--ek-accent);outline:2px solid color-mix(in srgb,var(--ek-accent) 28%,transparent);outline-offset:0; }
 .ek-textarea { min-height:64px;resize:vertical; }
 .ek-hint { display:none;margin:5px 0 0;font-size:12px;line-height:1.45;color:var(--ek-muted); }
@@ -38,10 +38,10 @@
 .ek-caret { width:7px;height:7px;margin:-3px 0 0 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s ease; }
 .ek-menu[open] > summary .ek-caret { transform:rotate(-135deg);margin-top:3px; }
 .ek-menu[open] > summary { border-color:var(--ek-accent);background:var(--ek-soft); }
-.ek-menu-list { max-height:min(72vh,560px);overflow:auto;position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:210px;display:grid;gap:2px;padding:6px;border:1px solid var(--ek-border);border-radius:var(--ek-radius-m);background:var(--ek-panel-solid,var(--ek-panel));box-shadow:0 18px 44px rgba(0,0,0,.26); }
+.ek-menu-list { max-height:min(72vh,560px);overflow:auto;position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:210px;display:grid;gap:2px;padding:6px;border:1px solid var(--ek-border);border-radius:12px;background:var(--ek-panel-solid,var(--ek-panel));box-shadow:0 14px 34px rgba(0,0,0,.28); }
 .ek-menu-label { padding:10px 10px 4px;color:var(--ek-muted);font-size:12px;font-weight:700; }
 .ek-menu-label:not(:first-child) { margin-top:4px;border-top:1px solid var(--ek-border); }
-.ek-menu-item { display:block;width:100%;padding:11px 14px;border:0;border-radius:var(--ek-radius-s);background:none;color:var(--ek-text);font:500 14px/1.3 var(--ek-font-body,inherit);text-align:left;cursor:pointer;white-space:nowrap; }
+.ek-menu-item { display:block;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--ek-text);font:500 13px/1.3 var(--ek-font-body,inherit);text-align:left;cursor:pointer;white-space:nowrap; }
 .ek-menu-item:hover,.ek-menu-item:focus-visible { background:var(--ek-soft);outline:none; }
 .ek-menu-item:focus-visible { box-shadow:inset 0 0 0 2px var(--ek-accent); }
 @media (prefers-reduced-motion: reduce) {
