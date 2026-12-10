@@ -21,29 +21,29 @@
   ],
   "projects": [
     {
+      "title": "ConnectionApp (working title) - Connect Once, Stay Connected",
+      "url": "https://projects.eknath.dev/projects/connectionapp/",
+      "description": "A relationship app where people exchange connections, not values: share only the details you choose, see them stay up to date, and take them back when you …",
+      "date": "2026-12-10"
+    },
+    {
       "title": "Hopper - Short Links in Your Own Google Sheet",
       "url": "https://projects.eknath.dev/projects/hopper/",
       "description": "Short links on your own domain, kept in a Google Sheet. A static site forwards, one Google script reads and writes, and only your Google account can change …",
       "date": "2026-12-09"
-    },
-    {
-      "title": "Tools - Open a link, see the answer",
-      "url": "https://projects.eknath.dev/projects/tools/",
-      "description": "21 small tools (checklist, charts, diagrams, a palette, a report) that fill themselves in from a link. A person opens the link; an AI agent builds it. Every …",
-      "date": "2026-12-07"
     }
   ],
   "quickref": [
     {
-      "title": "REST API Spec",
-      "url": "https://qref.eknath.dev/specs/rest-api/",
-      "description": "How to design the REST API of any service and check it afterwards: principles, the decisions every API makes, numbered rules, a checklist and a skeleton to fill …",
+      "title": "Kepty Spec",
+      "url": "https://qref.eknath.dev/specs/kepty/",
+      "description": "Kepty: how an app keeps a local copy of remote data it can trust, without juggling: principles, the decisions every data layer makes, numbered rules, a …",
       "date": "2026-12-09"
     },
     {
-      "title": "Table Spec",
-      "url": "https://qref.eknath.dev/specs/table-spec/",
-      "description": "How to design the tables of any service, and how to write them down so they can be checked: principles, the decisions every data model makes, numbered rules, a …",
+      "title": "REST API Spec",
+      "url": "https://qref.eknath.dev/specs/rest-api/",
+      "description": "How to design the REST API of any service and check it afterwards: principles, the decisions every API makes, numbered rules, a checklist and a skeleton to fill …",
       "date": "2026-12-09"
     }
   ]
