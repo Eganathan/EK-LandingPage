@@ -35,16 +35,16 @@
   ],
   "quickref": [
     {
-      "title": "Kepty Spec",
-      "url": "https://qref.eknath.dev/specs/kepty/",
-      "description": "Kepty: how an app keeps a local copy of remote data it can trust, without juggling: principles, the decisions every data layer makes, numbered rules, a …",
-      "date": "2026-12-09"
+      "title": "Test Strategy",
+      "url": "https://qref.eknath.dev/skills/test-strategy/",
+      "description": "How to decide what to test, at which level, with what data and when it runs, so a release is safe: 10 steps with a check at each.",
+      "date": "2026-12-10"
     },
     {
-      "title": "REST API Spec",
-      "url": "https://qref.eknath.dev/specs/rest-api/",
-      "description": "How to design the REST API of any service and check it afterwards: principles, the decisions every API makes, numbered rules, a checklist and a skeleton to fill …",
-      "date": "2026-12-09"
+      "title": "Low-Level Design (LLD)",
+      "url": "https://qref.eknath.dev/skills/low-level-design/",
+      "description": "How to take a high-level design down to something you can code: components, data, contracts, flows, errors and tests, in 10 steps with a check at each.",
+      "date": "2026-12-10"
     }
   ]
 }
