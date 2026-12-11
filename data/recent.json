@@ -35,15 +35,15 @@
   ],
   "quickref": [
     {
-      "title": "Test Strategy",
-      "url": "https://qref.eknath.dev/skills/test-strategy/",
-      "description": "How to decide what to test, at which level, with what data and when it runs, so a release is safe: 10 steps with a check at each.",
-      "date": "2026-12-10"
+      "title": "Tool Spec",
+      "url": "https://qref.eknath.dev/specs/tool-spec/",
+      "description": "How to design a small online tool that people use and AI agents fill from a link, and how to write it down so it can be checked: principles, the decisions every …",
+      "date": "2026-12-11"
     },
     {
-      "title": "Low-Level Design (LLD)",
-      "url": "https://qref.eknath.dev/skills/low-level-design/",
-      "description": "How to take a high-level design down to something you can code: components, data, contracts, flows, errors and tests, in 10 steps with a check at each.",
+      "title": "Writing a Tool",
+      "url": "https://qref.eknath.dev/skills/writing-a-tool/",
+      "description": "How to add a small online tool (a calculator, chart maker, converter or viewer) that people can edit and agents can fill from a link: 10 steps with a check at …",
       "date": "2026-12-10"
     }
   ]
