@@ -41,9 +41,9 @@
       "date": "2026-12-12"
     },
     {
-      "title": "Nand to Tetris",
-      "url": "https://qref.eknath.dev/trove/nand2tetris/",
-      "description": "A free, open-source course that takes you from a single logic gate to a working computer and the software that runs on it, in 12 projects. Lectures, project …",
+      "title": "Rust",
+      "url": "https://qref.eknath.dev/programming/rust/",
+      "description": "Rust programming language reference covering Cargo, ownership and borrowing, types, traits, error handling, collections, concurrency, testing and best …",
       "date": "2026-12-12"
     }
   ]
