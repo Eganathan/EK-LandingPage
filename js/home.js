@@ -150,3 +150,14 @@
     } catch { /* Keep the generated HTML snapshot and working collection links. */ }
   });
 })();
+
+// The portrait frame: the illustration and the photos take turns, chosen with the small buttons. Without scripts, the first one shows.
+(() => {
+  const figure = document.querySelector('[data-portrait]');
+  if (!figure) return;
+  const pictures = [...figure.querySelectorAll('.portrait-frame img')], picks = figure.querySelector('.portrait-picks'), buttons = [...picks.querySelectorAll('button')];
+  const show = i => { pictures.forEach((p, k) => p.toggleAttribute('data-on', k === i)); buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
+  buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  picks.hidden = false;
+  show(0);
+})();
