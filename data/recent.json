@@ -35,16 +35,16 @@
   ],
   "quickref": [
     {
-      "title": "Tool Spec",
-      "url": "https://qref.eknath.dev/specs/tool-spec/",
-      "description": "How to design a small online tool that people use and AI agents fill from a link, and how to write it down so it can be checked: principles, the decisions every …",
-      "date": "2026-12-11"
+      "title": "Writing a Spec or a Skill",
+      "url": "https://qref.eknath.dev/skills/writing-a-spec-or-skill/",
+      "description": "How to write a new spec (rules to check a design against) or a new skill (steps to follow), decide which one you need, try it on a real case, test it and keep …",
+      "date": "2026-12-12"
     },
     {
-      "title": "Writing a Tool",
-      "url": "https://qref.eknath.dev/skills/writing-a-tool/",
-      "description": "How to add a small online tool (a calculator, chart maker, converter or viewer) that people can edit and agents can fill from a link: 10 steps with a check at …",
-      "date": "2026-12-10"
+      "title": "Nand to Tetris",
+      "url": "https://qref.eknath.dev/trove/nand2tetris/",
+      "description": "A free, open-source course that takes you from a single logic gate to a working computer and the software that runs on it, in 12 projects. Lectures, project …",
+      "date": "2026-12-12"
     }
   ]
 }
