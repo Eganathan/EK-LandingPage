@@ -159,7 +159,7 @@ footer a{margin-left:0}footer a:first-of-type{margin-left:auto}
 .uses-group:not(:has(li:not([hidden]))){display:none}
 .uses-group-head h2{font-size:1.5rem;line-height:1.25}
 .uses-group-head p{margin-top:8px;font-size:.875rem;line-height:1.65;color:var(--ek-muted)}
-.uses-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.uses-list{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .uses-list a{display:flex;gap:14px;height:100%;padding:16px;background:var(--ek-panel);border:1px solid var(--ek-border);border-radius:var(--ek-radius-m);transition:border-color .15s}
 .uses-list a:hover{border-color:var(--ek-accent)}
 .uses-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:var(--ek-radius-s);background:var(--ek-soft);color:var(--ek-text);font-family:var(--ek-font-display);font-size:1.125rem;font-weight:700;overflow:hidden}

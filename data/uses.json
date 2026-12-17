@@ -27,7 +27,13 @@
       {"name": "Python", "url": "https://www.python.org", "text": "For Keel, its server and its command line.", "icon": "python"},
       {"name": "Go", "url": "https://go.dev", "text": "For command-line tools that ship as one file, like Aliasly.", "icon": "go"},
       {"name": "Ktor", "url": "https://ktor.io", "text": "For a server in Kotlin. It ran NoCodeREST.", "icon": "ktor"},
-      {"name": "Zoho Catalyst", "url": "https://catalyst.zoho.com", "text": "Functions and hosting without a server. It ran Jots and NoCodeREST."}
+      {"name": "Zoho Catalyst", "url": "https://catalyst.zoho.com", "text": "Functions and hosting without a server. It ran Jots and NoCodeREST."},
+      {"name": "Firebase", "url": "https://firebase.google.com", "text": "Google's ready-made backend. It handled sign-in for NoCodeREST.", "icon": "firebase"},
+      {"name": "InstantDB", "url": "https://www.instantdb.com", "text": "A real-time database with sign-in built in. It runs LinkX and Tazk."}
+    ] },
+    { "id": "hosting", "name": "Domains and servers", "text": "What I pay for, so the rest can stay free.", "items": [
+      {"name": "GoDaddy", "url": "https://www.godaddy.com", "text": "Where my domain is registered, eknath.dev.", "icon": "godaddy"},
+      {"name": "ServerByt", "url": "https://www.serverbyt.in/", "text": "My web hosting, for what a static page can't do."}
     ] },
     { "id": "web", "name": "Websites", "text": "Static pages that load fast and cost nothing to run.", "items": [
       {"name": "Hugo", "url": "https://gohugo.io", "text": "Builds my blog, projects, QuickRef, Tools and Design sites.", "icon": "hugo"},
