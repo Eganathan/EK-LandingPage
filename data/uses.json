@@ -39,6 +39,7 @@
     { "id": "tools", "name": "Tools and software", "text": "The small things around the work.", "items": [
       {"name": "Git and GitHub CLI", "url": "https://cli.github.com", "text": "Branches, issues and pull requests without leaving the terminal.", "icon": "git"},
       {"name": "Homebrew", "url": "https://brew.sh", "text": "Installs everything else on the Mac.", "icon": "homebrew"},
+      {"name": "Mole", "url": "https://formulae.brew.sh/formula/mole", "text": "Cleans up the Mac from the terminal. It frees 50 to 60 GB for me."},
       {"name": "ddgr", "url": "https://github.com/jarun/ddgr", "text": "DuckDuckGo searches from the terminal.", "icon": "duckduckgo"},
       {"name": "Podman", "url": "https://podman.io", "text": "Containers, when I need one.", "icon": "podman"},
       {"name": "Aliasly", "url": "https://aliasly.eknath.dev/", "text": "Short names for long commands, with parameters.", "mine": true},
