@@ -41,6 +41,12 @@
   ],
   "quickref": [
     {
+      "title": "Keyboard Shortcuts by Place",
+      "url": "https://qref.eknath.dev/tools/keyboard-shortcuts/",
+      "description": "The same keys do different things in an email, a document, a chat, a spreadsheet, a code editor and the browser. What each one does, and where.",
+      "date": "2026-12-17"
+    },
+    {
       "title": "Port Numbers",
       "url": "https://qref.eknath.dev/tools/port-numbers/",
       "description": "Which service usually listens on a port, what IANA registered there, and how to see what holds a port.",
@@ -50,12 +56,6 @@
       "title": "MIME Types",
       "url": "https://qref.eknath.dev/tools/mime-types/",
       "description": "The Content-Type for common file extensions, which ones are registered with IANA, and how to set them.",
-      "date": "2026-12-14"
-    },
-    {
-      "title": "HTTP Status Codes",
-      "url": "https://qref.eknath.dev/tools/http-status-codes/",
-      "description": "What each HTTP status code means, when to send it, and which of two similar codes to choose.",
       "date": "2026-12-14"
     }
   ]
