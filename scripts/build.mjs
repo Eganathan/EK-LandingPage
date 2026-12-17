@@ -17,29 +17,32 @@ const recent = JSON.parse(await readFile(path.join(root, 'data/recent.json'), 'u
 const press = JSON.parse(await readFile(path.join(root, 'data/press.json'), 'utf8'));
 const rawRedirects = JSON.parse(await readFile(path.join(root, 'data/redirects.json'), 'utf8'));
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-const items = (list, origin, compact = false) => (list || []).filter(item => new URL(item.url).origin === origin).map(item => {
-  if (compact) return `<li class="recent-item"><details><summary>${escape(item.title.split(' - ')[0])}</summary><p>${escape(item.description)}</p><a href="${escape(item.url)}">Open ${origin.includes('projects') ? 'project' : 'reference'}</a></details></li>`;
+const items = (list, origin) => (list || []).filter(item => new URL(item.url).origin === origin).slice(0, 3).map(item => {
   const date = new Date(item.date + 'T00:00:00Z');
-  const time = Number.isNaN(date.getTime()) ? '' : `<time datetime="${escape(item.date)}">${escape(new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(date))}</time>`;
-  return `<li class="recent-item"><a href="${escape(item.url)}">${compact ? '' : time}<h3>${escape(compact ? item.title.split(' - ')[0] : item.title)}</h3>${compact ? '' : `<p>${escape(item.description)}</p><span class="article-label">Read article</span>`}</a></li>`;
+  const time = Number.isNaN(date.getTime()) ? '' : `<time datetime="${escape(item.date)}">${escape(new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(date))}</time>`;
+  return `<li><a href="${escape(item.url)}"><strong title="${escape(item.title)}">${escape(item.title.split(' - ')[0])}</strong><small>${time}${escape(item.description)}</small></a></li>`;
 }).join('\n');
 const built = JSON.parse(await readFile(path.join(root, 'data/built.json'), 'utf8'));
-const builtItems = built.items.map(item => `<li><h3>${escape(item.name)}</h3><p>${escape(item.text)}</p><div class="built-links"><a href="${escape(item.url)}">Open<span class="sr-only"> ${escape(item.name)}</span></a><a href="${escape(item.code)}">Code<span class="sr-only"> of ${escape(item.name)} on GitHub</span></a></div></li>`).join('\n');
-// My stack: /uses/. The list is data/uses.json, the logo shapes are in data/uses-icons.json.
+// My stack: /uses/. The list is data/uses.json, the logos come from the shared set, data/ek-icons.json (edit it in EK-Design).
 const uses = JSON.parse(await readFile(path.join(root, 'data/uses.json'), 'utf8'));
-const usesIcons = JSON.parse(await readFile(path.join(root, 'data/uses-icons.json'), 'utf8'));
+const usesIcons = JSON.parse(await readFile(path.join(root, 'data/ek-icons.json'), 'utf8')).icons;
+// Two icon buttons per card: open it, and its code. The whole card also opens it.
+const openIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>';
+const codeIcon = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="${escape(usesIcons.github.path)}"/></svg>`;
+const builtLink = (url, label, icon) => `<a class="ek-btn ek-btn-quiet ek-btn-icon ek-btn-sm" href="${escape(url)}" aria-label="${escape(label)}" title="${escape(label)}">${icon}</a>`;
+const builtItems = built.items.map(item => `<li><h3>${escape(item.name)}</h3><p>${escape(item.text)}</p><div class="built-links">${builtLink(item.url, `Open ${item.name}`, openIcon)}${builtLink(item.code, `${item.name} code on GitHub`, codeIcon)}</div></li>`).join('\n');
 const usesMark = item => {
   if (item.icon && !usesIcons[item.icon]) throw new Error(`Unknown icon ${item.icon} for ${item.name}`);
   if (item.image) return `<img src="../${escape(item.image)}" alt="">`;
-  return item.icon ? `<svg viewBox="0 0 24 24"><path d="${escape(usesIcons[item.icon])}"/></svg>` : escape(item.name[0]);
+  return item.icon ? `<svg viewBox="0 0 24 24"><path d="${escape(usesIcons[item.icon].path)}"/></svg>` : escape(item.name[0]);
 };
 const usesItems = uses.groups.flatMap(group => group.items);
 const usesNow = uses.now.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join('');
-// The few on the home page: those with a "home" line, which is the reason that pops up.
-const usesLogos = uses.groups.flatMap(group => group.items.filter(item => item.home).map(item => `<li><a href="./uses/#${escape(group.id)}">${item.image ? `<img src="./${escape(item.image)}" alt="">` : item.icon ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${escape(usesIcons[item.icon])}"/></svg>` : ''}<b>${escape(item.name)}</b><span>${escape(item.home)}</span></a></li>`)).join('');
+// The home page shows what I open every day, and each one opens the thing itself.
+const dailyLogos = uses.daily.map(item => `<li><a href="${escape(item.url)}">${item.image ? `<img src="./${escape(item.image)}" alt="">` : item.icon ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${escape(usesIcons[item.icon].path)}"/></svg>` : ''}<b>${escape(item.name)}</b></a></li>`).join('');
 const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: profile.name, description: press.bios.find(b => b.id === 'bio-short').text, alternateName: profile.nickname, url: publicUrl, image: publicImage, jobTitle: profile.jobTitle, worksFor: { '@type': 'Organization', name: profile.organisation }, knowsAbout: profile.interests, sameAs: [profile.linkedin, 'https://github.com/Eganathan', 'https://x.com/eknath_dev', 'https://stackoverflow.com/users/6462865/eknath', 'https://g.dev/eknath'] }).replace(/</g, '\\u003c');
 const siteHeader = await readFile(path.join(root, 'src/partials/header.html'), 'utf8');
-const values = { siteHeader, builtItems, usesNow, usesLogos, usesCount: String(usesItems.length), ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev', true), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev', true) };
+const values = { siteHeader, openIcon, builtItems, usesNow, dailyLogos, usesCount: String(usesItems.length), ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev'), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev') };
 const hash = async file => createHash('md5').update(await readFile(path.join(root, file))).digest('hex').slice(0, 8);
 values.componentsHash = await hash('css/ek-components.css'); values.homeCssHash = await hash('css/home.css'); values.homeJsHash = await hash('js/home.js'); values.searchJsHash = await hash('js/ek-search.js');
 const template = await readFile(path.join(root, 'src/index.html'), 'utf8');
@@ -78,7 +81,12 @@ const usesValues = {
 const usesTemplate = await readFile(path.join(root, 'src/uses.html'), 'utf8');
 const usesHtml = usesTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in usesValues)) throw new Error(`Unknown uses field ${key}`); return usesValues[key]; });
 
-const reservedTopLevel = new Set(['press', 'uses', 'css', 'js', 'images', 'fonts', 'webfonts', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'index.html', '404.html']);
+// People I'm grateful for: /thanks/. The list is data/thanks.json, a name, why, and optionally a link.
+const thanks = JSON.parse(await readFile(path.join(root, 'data/thanks.json'), 'utf8'));
+const thanksValues = { ...usesValues, thanksIntro: escape(thanks.intro), people: thanks.people.map(([name, why, url]) => `<li><h2>${url ? `<a href="${escape(url)}">${escape(name)}</a>` : escape(name)}</h2><p>${escape(why)}</p></li>`).join('') };
+const thanksHtml = (await readFile(path.join(root, 'src/thanks.html'), 'utf8')).replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in thanksValues)) throw new Error(`Unknown thanks field ${key}`); return thanksValues[key]; });
+
+const reservedTopLevel = new Set(['press', 'uses', 'thanks', 'css', 'js', 'images', 'fonts', 'webfonts', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'index.html', '404.html']);
 const redirects = Object.create(null);
 for (const [rawSlug, target] of Object.entries(rawRedirects)) {
   const slug = String(rawSlug).replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -130,8 +138,10 @@ await writeFile(path.join(output, 'press/index.html'), pressHtml);
 await writeFile(path.join(output, 'press/press.json'), JSON.stringify(pressJson, null, 2) + '\n');
 await mkdir(path.join(output, 'uses'), { recursive: true });
 await writeFile(path.join(output, 'uses/index.html'), usesHtml);
+await mkdir(path.join(output, 'thanks'), { recursive: true });
+await writeFile(path.join(output, 'thanks/index.html'), thanksHtml);
 await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', siteUrl).href}\n`);
-await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl)}</loc></url><url><loc>${escape(publicUrl + 'press/')}</loc></url><url><loc>${escape(publicUrl + 'uses/')}</loc></url></urlset>\n`);
+await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl)}</loc></url><url><loc>${escape(publicUrl + 'press/')}</loc></url><url><loc>${escape(publicUrl + 'uses/')}</loc></url><url><loc>${escape(publicUrl + 'thanks/')}</loc></url></urlset>\n`);
 await writeFile(path.join(output, 'llms.txt'), `# ${profile.name} (${profile.nickname})\n\n> ${profile.metaDescription}\n\n${profile.shortBio}\n\n## Website\n\n- [Profile](${publicUrl})\n- [Blog](https://md.eknath.dev/): Engineering articles and notes.\n- [Projects](https://projects.eknath.dev/): Projects and experiments.\n- [QuickRef](https://qref.eknath.dev/): Developer references.\n- [Press kit](${publicUrl}press/): Bios, facts, photo and logo.\n- [My stack](${publicUrl}uses/): What I use for apps, backend, websites and AI, and why.\n- [GitHub](https://github.com/Eganathan)\n- [LinkedIn](${profile.linkedin})\n`);
 
 for (const [slug, targetUrl] of Object.entries(redirects)) {

@@ -1,44 +1,51 @@
 {
   "updated": "2026-12-17",
-  "intro": "Not the obvious ones, like an editor or Git. Only what I chose for a reason, and what I use it for.",
-  "now": [["Coding", "Claude Code with Opus 5.5"], ["Apps", "Kotlin and Compose Multiplatform"], ["Backend", "Google Sheets and Apps Script"], ["Sites", "Hugo on GitHub Pages"]],
+  "intro": "The few I chose for a reason, and some that are hard to find. I’m not tied to one language or platform: the project decides.",
+  "now": [["Coding", "Claude Code with Opus 5.5"], ["Apps", "Kotlin and Compose Multiplatform"], ["Backend", "Firebase, GCP, Catalyst or InstantDB"], ["Sites", "Hugo on GitHub Pages"]],
+  "daily": [
+    {"name": "Claude", "url": "https://claude.ai", "icon": "claude"},
+    {"name": "GitHub", "url": "https://github.com/Eganathan", "icon": "github"},
+    {"name": "Muse", "url": "https://muse.ai"},
+    {"name": "Gemini", "url": "https://gemini.google.com", "icon": "googlegemini"},
+    {"name": "Keel", "url": "https://keel.eknath.dev/", "image": "images/stack/keel.svg"},
+    {"name": "Tools", "url": "https://tools.eknath.dev/"},
+    {"name": "QuickRef", "url": "https://qref.eknath.dev/"}
+  ],
   "groups": [
     { "id": "ai", "name": "AI", "text": "One tool per kind of work, not one winner.", "items": [
       {"name": "Claude Code", "url": "https://code.claude.com/docs/en/overview", "text": "Hands on the code. My daily driver, with Opus 5.5.", "icon": "claudecode"},
-      {"name": "Muse", "url": "https://muse.ai", "text": "My agent on the phone: catches ideas and turns them into issues and drafts.", "home": "Catches my ideas on the phone"},
-      {"name": "Gemini", "url": "https://gemini.google.com", "text": "The colleague I can ask anything: ideas, learning, the farm.", "icon": "googlegemini", "home": "The colleague I can ask anything"},
+      {"name": "Muse", "url": "https://muse.ai", "text": "My agent on the phone: catches ideas and turns them into issues and drafts."},
+      {"name": "Gemini", "url": "https://gemini.google.com", "text": "The colleague I can ask anything: ideas, learning, the farm.", "icon": "googlegemini"},
       {"name": "Antigravity CLI", "url": "https://antigravity.google/docs", "text": "The agy command. Drafts some of my articles."},
-      {"name": "Perplexity", "url": "https://www.perplexity.ai", "text": "Like a database of right now: current facts with their sources.", "icon": "perplexity", "home": "A database of right now"},
-      {"name": "Keel", "url": "https://keel.eknath.dev/", "text": "The memory and the rules my agents and I share.", "mine": true, "image": "images/stack/keel.svg", "home": "What my agents and I remember"}
+      {"name": "Keel", "url": "https://keel.eknath.dev/", "text": "The memory and the rules my agents and I share.", "mine": true, "image": "images/stack/keel.svg"}
     ] },
-    { "id": "apps", "name": "Apps", "text": "One codebase for Android, iOS, desktop and the web.", "items": [
+    { "id": "apps", "name": "App stack", "text": "What I build apps with.", "items": [
       {"name": "Kotlin and Compose Multiplatform", "url": "https://www.jetbrains.com/compose-multiplatform/", "text": "One codebase and the same screens on Android, iOS, desktop and the web.", "icon": "jetpackcompose"},
       {"name": "Room and SQLite", "url": "https://developer.android.com/kotlin/multiplatform/room", "text": "Data on the device first. It even runs in the browser version of Dhanika.", "icon": "sqlite"},
-      {"name": "Dhanika CMP", "url": "https://projects.eknath.dev/projects/dhanika-cmp/", "text": "My money app, and where I try all of the above.", "mine": true, "image": "images/stack/dhanika.svg"},
       {"name": "Compose components", "url": "https://design.eknath.dev/compose/", "text": "Buttons, charts and forms with a look of their own.", "mine": true}
     ] },
-    { "id": "backend", "name": "Backend", "text": "As little server as the job allows.", "items": [
-      {"name": "Google Sheets and Apps Script", "url": "https://workspace.google.com/products/sheets/", "text": "A database you can open and read, with a little logic in front. Hopper runs on it.", "icon": "googlesheets"},
-      {"name": "Zoho Catalyst", "url": "https://catalyst.zoho.com", "text": "Functions and hosting without a server. It ran Jots and NoCodeREST."},
-      {"name": "Firebase", "url": "https://firebase.google.com", "text": "Google's ready-made backend. It handled sign-in for NoCodeREST.", "icon": "firebase"},
-      {"name": "InstantDB", "url": "https://www.instantdb.com", "text": "A real-time database with sign-in built in. It runs LinkX and Tazk.", "home": "Real-time data, sign-in included"}
+    { "id": "backend", "name": "Backend stack", "text": "It depends on the project.", "items": [
+      {"name": "Firebase and Google Cloud", "url": "https://firebase.google.com", "text": "Google's ready-made backend. It handled sign-in for NoCodeREST.", "icon": "firebase"},
+      {"name": "Zoho Catalyst", "url": "https://catalyst.zoho.com", "text": "Functions and hosting without a server. It ran Jots and NoCodeREST.", "icon": "zoho"},
+      {"name": "InstantDB", "url": "https://www.instantdb.com", "text": "A real-time database with sign-in built in. It runs LinkX and Tazk."}
     ] },
-    { "id": "hosting", "name": "Domains and servers", "text": "What I pay for, so the rest can stay free.", "items": [
+    { "id": "hosting", "name": "Domains and servers", "text": "Where my sites live on the internet.", "items": [
       {"name": "GoDaddy", "url": "https://www.godaddy.com", "text": "Where my domain is registered, eknath.dev.", "icon": "godaddy"},
+      {"name": "Cloudflare", "url": "https://www.cloudflare.com", "text": "DNS and protection in front of a site.", "icon": "cloudflare"},
       {"name": "ServerByt", "url": "https://www.serverbyt.in/", "text": "My web hosting, for what a static page can't do."}
     ] },
+    { "id": "notifications", "name": "Notifications and bots", "text": "How my projects reach me.", "items": [
+      {"name": "Telegram", "url": "https://core.telegram.org/bots", "text": "My first choice for bots and alerts.", "icon": "telegram"}
+    ] },
     { "id": "web", "name": "Websites", "text": "Static pages that load fast and cost nothing to run.", "items": [
-      {"name": "Hugo on GitHub Pages", "url": "https://gohugo.io", "text": "Five of my sites. Fast, and free to host.", "icon": "hugo"},
-      {"name": "Plain JavaScript", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "text": "No framework, on purpose. Less to update and less to break.", "icon": "javascript"},
+      {"name": "Hugo", "url": "https://gohugo.io", "text": "Turns my Markdown into fast, plain pages. It builds five of my sites.", "icon": "hugo"},
+      {"name": "GitHub Pages", "url": "https://pages.github.com", "text": "Hosts them for free, and updates them when I push.", "icon": "github"},
       {"name": "Design", "url": "https://design.eknath.dev/", "text": "The colours, type and components every site shares.", "mine": true}
     ] },
-    { "id": "tools", "name": "Tools and software", "text": "The small things around the work.", "items": [
-      {"name": "Mole", "url": "https://formulae.brew.sh/formula/mole", "text": "Cleans up the Mac from the terminal. It frees 50 to 60 GB for me.", "home": "Frees 50 to 60 GB on my Mac"},
-      {"name": "ddgr", "url": "https://github.com/jarun/ddgr", "text": "DuckDuckGo searches from the terminal.", "icon": "duckduckgo", "home": "Web search from the terminal"},
-      {"name": "Aliasly", "url": "https://aliasly.eknath.dev/", "text": "Short names for long commands, with parameters.", "mine": true, "home": "Short names for long commands"},
-      {"name": "Hopper", "url": "https://hop.eknath.dev/", "text": "Short links on my own domain.", "mine": true},
-      {"name": "Tools", "url": "https://tools.eknath.dev/", "text": "Charts, diagrams and checklists that live in a link.", "mine": true},
-      {"name": "QuickRef", "url": "https://qref.eknath.dev/", "text": "My cheatsheets, for what I look up again and again.", "mine": true}
+    { "id": "terminal", "name": "Terminal", "text": "Where I love to work.", "items": [
+      {"name": "Mole", "url": "https://formulae.brew.sh/formula/mole", "text": "Cleans up the Mac from the terminal. It frees 50 to 60 GB for me."},
+      {"name": "ddgr", "url": "https://github.com/jarun/ddgr", "text": "DuckDuckGo searches from the terminal.", "icon": "duckduckgo"},
+      {"name": "Aliasly", "url": "https://aliasly.eknath.dev/", "text": "Short names for long commands, with parameters.", "mine": true}
     ] }
   ]
 }
