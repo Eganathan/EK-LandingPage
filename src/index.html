@@ -49,11 +49,10 @@
   <main id="main" class="wrap">
     <section class="hero" aria-labelledby="intro-title">
       <div class="hero-copy">
-        <p class="eyebrow">{{eyebrow}}</p>
         <h1 id="intro-title">{{name}}<span>You can call me <em>{{nickname}}.</em></span></h1>
         <p class="role">{{role}}</p>
-        <p class="intro">{{shortBio}}</p>
-        <div class="hero-actions"><a class="ek-btn ek-btn-primary ek-btn-lg" href="https://projects.eknath.dev/">Explore my work</a><a class="contact-link" href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" data-contact="Let’s talk">Let’s talk</a><a class="contact-link" href="./uses/">My stack</a></div>
+        <p class="intro">{{intro}}</p>
+        <div class="hero-actions"><a class="ek-btn ek-btn-primary ek-btn-lg" href="#built">See what I’ve built</a><a class="contact-link" href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" data-contact="Let’s talk">Let’s talk</a></div>
         <!-- Social icons: Font Awesome Free 6.5.2 (CC BY 4.0), inlined. License text in webfonts/LICENSE.txt -->
         <div class="socials" aria-label="Find me online">
           <a href="https://github.com/Eganathan" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 496 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a>
@@ -70,40 +69,28 @@
         <figcaption>{{portraitCaption}}</figcaption>
       </figure>
     </section>
-    <section class="glance" aria-label="At a glance"><ul><li><strong>Zoho</strong><span>Software engineer</span></li><li><strong>Mobile &amp; multiplatform</strong><span>Where I started, and still build</span></li><li><strong>Kotlin User Group Chennai</strong><span>Part of the team</span></li><li><strong>DevFest Chennai 2025</strong><span>Speaker</span></li></ul></section>
-    <section class="elsewhere" aria-labelledby="elsewhere-title">
-      <div class="section-heading"><div><p class="section-label">{{elsewhereLabel}}</p><h2 id="elsewhere-title">{{elsewhereHeading}}</h2></div></div>
-      <p class="elsewhere-intro">{{elsewhereIntro}}</p>
-      <ul class="elsewhere-list">{{elsewhereItems}}</ul>
-      <ul class="elsewhere-more">{{elsewhereMore}}</ul>
+    <section class="part" id="built" aria-labelledby="built-title">
+      <div class="section-heading"><h2 id="built-title">What I’ve built</h2><a class="text-link" href="https://projects.eknath.dev/">All projects</a></div>
+      <ul class="built-list">{{builtItems}}</ul>
     </section>
-    <section class="stack" aria-labelledby="stack-title">
-      <div class="section-heading"><div><p class="section-label">My stack</p><h2 id="stack-title">What I build it with.</h2></div><a class="ek-btn ek-btn-primary" href="./uses/">See everything, and why</a></div>
-      <dl class="uses-now">{{usesNow}}</dl>
+    <section class="part" aria-labelledby="stack-title">
+      <div class="section-heading"><h2 id="stack-title">What I use</h2><a class="ek-btn" href="./uses/">See my whole stack</a></div>
       <ul class="ek-logos">{{usesLogos}}</ul>
     </section>
-    <section class="role-explorer" aria-labelledby="roles-title">
-      <div class="section-heading"><div><p class="section-label">Work & community</p><h2 id="roles-title">A few sides of me.</h2></div></div>
-      <div class="role-layout">
-        <div class="role-tabs" aria-label="Explore my work and community roles" hidden>
-          <button type="button" data-role="builder">Builder<span>Software & automation</span></button>
-          <button type="button" data-role="volunteer">Community<span>Kotlin User Group Chennai</span></button>
-          <button type="button" data-role="speaker">Speaker<span>Ideas & conversations</span></button>
-        </div>
-        <div class="role-panels">
-          <section id="role-builder" data-panel="builder" aria-labelledby="builder-title"><p class="section-label">What I’m building</p><h3 id="builder-title">Tools I want to use myself.</h3><p>Command centers to keep codebases and decisions in view. Reusable scripts for recurring tasks. AI-assisted workflows that leave more room for engineering decisions.</p><p>My foundation is mobile and multiplatform development. These projects are how I’m extending that experience into the rest of the development workflow.</p><div class="panel-links"><a href="https://projects.eknath.dev/">Explore projects</a><a href="https://github.com/Eganathan">Browse my GitHub</a></div></section>
-          <section id="role-volunteer" data-panel="volunteer" aria-labelledby="volunteer-title"><p class="section-label">Team · Kotlin User Group Chennai</p><h3 id="volunteer-title">Part of the Kotlin community.</h3><p>I’m part of the team behind Kotlin User Group Chennai. We host events, keep up with what’s new in Kotlin and spread the word, and run the community’s social channels. It’s a team effort, and we all pitch in wherever it’s needed.</p><p>Community is part of my engineering life, alongside the code I write and the tools I build.</p><div class="panel-links"><a href="https://www.linkedin.com/in/eganathan/">Connect on LinkedIn</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" data-contact="Talk about community">Talk about community</a></div></section>
-          <section id="role-speaker" data-panel="speaker" aria-labelledby="speaker-title"><p class="section-label">DevFest Chennai · 2025</p><h3 id="speaker-title">A solutionist mindset.</h3><p>At DevFest Chennai, I spoke about finding purpose in the age of AI and beyond: how we think about our work as the tools around us change.</p><p>I share the questions I’m working through, as well as what I’ve learned along the way.</p><div class="panel-links"><a href="https://md.eknath.dev/posts/software-development/devfest2025-solutionist-mindset-talk/">Read the talk notes</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" data-contact="Invite me to speak">Invite me to speak</a></div></section>
-        </div>
-      </div>
-    </section>
-    <section class="writing" aria-labelledby="writing-title">
-      <div class="section-heading"><div><p class="section-label">Blog</p><h2 id="writing-title">Notes on engineering.</h2></div><div class="writing-actions"><a class="text-link" href="https://md.eknath.dev/">All writing</a><div class="scroll-controls" hidden><button type="button" class="ek-btn" data-scroll="previous" aria-label="Previous articles">Previous</button><button type="button" class="ek-btn" data-scroll="next" aria-label="Next articles">Next</button></div></div></div>
+    <section class="part writing" aria-labelledby="writing-title">
+      <div class="section-heading"><div><h2 id="writing-title">What I write</h2></div><div class="writing-actions"><a class="text-link" href="https://md.eknath.dev/">All writing</a><div class="scroll-controls" hidden><button type="button" class="ek-btn" data-scroll="previous" aria-label="Previous articles">Previous</button><button type="button" class="ek-btn" data-scroll="next" aria-label="Next articles">Next</button></div></div></div>
       <ul class="blog-strip" data-recent="blog" aria-label="Recent articles. Scroll horizontally for more." tabindex="0">{{blogItems}}</ul>
     </section>
-    <section class="contact" aria-labelledby="contact-title"><p class="section-label">Engineering · Community · Speaking</p><h2 id="contact-title">{{contactHeading}}</h2><p>{{contactDescription}}</p><div class="contact-actions"><a class="ek-btn ek-btn-primary ek-btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" data-contact="Send me a message">Send a message</a>
+    <section class="part" aria-labelledby="community-title">
+      <div class="section-heading"><h2 id="community-title">Community and talks</h2></div>
+      <div class="community-pair">
+        <div><h3>Kotlin User Group Chennai</h3><p>I’m part of the team. We host events, follow what’s new in Kotlin and spread the word.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" data-contact="Talk about community">Talk about community</a></div>
+        <div><h3>DevFest Chennai 2025</h3><p>I spoke about a solutionist mindset: finding purpose in our work as the tools around us change.</p><a href="https://md.eknath.dev/posts/software-development/devfest2025-solutionist-mindset-talk/">Read the talk notes</a></div>
+      </div>
+    </section>
+    <section class="contact" aria-labelledby="contact-title"><h2 id="contact-title">{{contactHeading}}</h2><p>{{contactDescription}}</p><div class="contact-actions"><a class="ek-btn ek-btn-primary ek-btn-lg" href="https://docs.google.com/forms/d/e/1FAIpQLSePed94gqNhFKEUNXZPZsX2coZ-qFEUUNrldKQBcmhTZI6zhQ/viewform" data-contact="Send me a message">Send a message</a>
 <a href="mailto:mail@eknath.dev">mail@eknath.dev</a>
-<button type="button" class="ek-btn copy-email" hidden>Copy email</button><span class="copy-status" role="status" aria-live="polite"></span></div><p class="contact-press"><a class="press-link" href="./press/">Press kit: bios, photo and logo</a></p></section>
+<button type="button" class="ek-btn copy-email" hidden>Copy email</button><span class="copy-status" role="status" aria-live="polite"></span></div></section>
   </main>
   <dialog class="contact-dialog" aria-labelledby="contact-dialog-title">
     <div class="dialog-header"><div><h2 id="contact-dialog-title">Let’s talk</h2><p>Your message goes through Google Forms.</p></div><button type="button" class="ek-btn dialog-close" aria-label="Close contact form" autofocus>Close</button></div>

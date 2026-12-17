@@ -15,7 +15,7 @@ Open http://127.0.0.1:1318/. Deploy only the contents of `dist/`.
 - `css/home.css`: Landing layout and responsive typography.
 - `js/home.js`: theme preference and optional recent-content refresh.
 - `data/landing.json`: Landing-specific editorial copy. The biography comes from canonical profile.json.
-- `data/elsewhere.json`: the "What I’ve built" section: what each thing is, its site (`url`) and its code (`code`). `more` is the small row of links below it.
+- `data/built.json`: the "What I’ve built" part: name, site (`url`), code (`code`) and one short line each.
 - `src/partials/support-band.html`: the Support band, hidden for now and not included in the page. Paste it back into `src/index.html` to show it again. The footer link stays.
 - `data/uses.json`: the `/uses/` page, my stack. One line per tool: name, url, text, and optionally `icon` (a name from `data/uses-icons.json`), `image` (a file in `images/stack/`) and `"mine": true` for the "Built by me" tag. Add `home`, a very short reason, to show it on the home page too; keep those few. List only what was chosen for a reason, not the obvious tools. Without an icon the first letter is shown. Change `updated` too.
 - `data/redirects.json`: Short-link redirect table (`eknath.dev/<slug> -> destination URL`). Built as static `dist/<slug>/index.html` redirects alongside a `dist/404.html` fallback that resolves case-insensitive slugs or returns unrecognized paths to `eknath.dev`.
@@ -47,7 +47,7 @@ Use build, JavaScript syntax, local asset, and browser checks. Do not add tests.
 
 ## Interactions
 
-The Builder / Volunteer / Speaker explorer supports click, Left/Right, Home and End navigation. All panels are visible when JavaScript is unavailable. Recent projects and references use native expandable summaries; article links remain a horizontal scroll strip with Previous/Next controls when needed. Copy email reports success or a usable fallback, and light/dark preference persists locally and is shared across HTTPS eknath.dev subdomains. No messages are sent by these controls.
+The home page answers three questions in order: who is this, what have they made, and how do I reach them. Say a thing once; details belong on the page it links to. Recent projects and references use native expandable summaries; article links remain a horizontal scroll strip with Previous/Next controls when needed. Copy email reports success or a usable fallback, and light/dark preference persists locally and is shared across HTTPS eknath.dev subdomains. No messages are sent by these controls.
 
 Theme preference is implemented by generated js/ek-theme-preference.js (under the theme/static folder on Hugo sites). Load it before CSS. Dark is the default; an existing explicit choice is preserved. A valid ek-theme cookie on eknath.dev takes precedence over the per-origin local fallback. Switching theme writes only light/dark, with Domain=eknath.dev, Path=/, Max-Age=31536000, SameSite=Lax and Secure. Open pages resync on focus/visibility/pageshow. The cookie is only written on explicit theme selection. Other domains and localhost use localStorage only.
 

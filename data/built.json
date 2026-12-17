@@ -1,0 +1,10 @@
+{
+  "items": [
+    {"name": "Tools", "url": "https://tools.eknath.dev/", "code": "https://github.com/Eganathan/EK-Tools", "text": "Charts, diagrams and checklists that live inside a link."},
+    {"name": "QuickRef", "url": "https://qref.eknath.dev/", "code": "https://github.com/Eganathan/EK-quickRef", "text": "Cheatsheets and step-by-step skills, for people and AI agents."},
+    {"name": "Keel", "url": "https://keel.eknath.dev/", "code": "https://github.com/Eganathan/keel", "text": "A shared memory and rulebook for you and your AI agents."},
+    {"name": "Dhanika CMP", "url": "https://dhanika.eknath.dev/", "code": "https://github.com/Eganathan/Dhanika-CMP", "text": "A private money app for Android, iOS, desktop and the web."},
+    {"name": "Hopper", "url": "https://hop.eknath.dev/", "code": "https://github.com/Eganathan/hopper", "text": "Short links on your own domain, kept in a Google Sheet you own."},
+    {"name": "Aliasly", "url": "https://aliasly.eknath.dev/", "code": "https://github.com/Eganathan/aliasly", "text": "Short names for long terminal commands, with parameters."}
+  ]
+}

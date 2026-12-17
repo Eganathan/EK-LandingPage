@@ -42,42 +42,6 @@
       updateThemeControl();
     });
   }
-  const roleNavigation = document.querySelector('.role-tabs');
-  const roleButtons = [...document.querySelectorAll('[data-role]')];
-  const rolePanels = [...document.querySelectorAll('[data-panel]')];
-  const selectRole = button => {
-    roleButtons.forEach(tab => {
-      const selected = tab === button;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-    });
-    rolePanels.forEach(panel => { panel.hidden = panel.dataset.panel !== button.dataset.role; });
-  };
-  if (roleNavigation && roleButtons.length) {
-    roleNavigation.hidden = false;
-    roleNavigation.setAttribute('role', 'tablist');
-    roleButtons.forEach((button, index) => {
-      button.id = `tab-${button.dataset.role}`;
-      button.setAttribute('role', 'tab');
-      button.setAttribute('aria-controls', `role-${button.dataset.role}`);
-      button.addEventListener('click', () => selectRole(button));
-      button.addEventListener('keydown', event => {
-        let next;
-        if (event.key === 'ArrowRight') next = (index + 1) % roleButtons.length;
-        if (event.key === 'ArrowLeft') next = (index - 1 + roleButtons.length) % roleButtons.length;
-        if (event.key === 'Home') next = 0;
-        if (event.key === 'End') next = roleButtons.length - 1;
-        if (next === undefined) return;
-        event.preventDefault(); selectRole(roleButtons[next]); roleButtons[next].focus();
-      });
-    });
-    rolePanels.forEach(panel => {
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', `tab-${panel.dataset.panel}`);
-      panel.tabIndex = 0;
-    });
-    selectRole(roleButtons[0]);
-  }
   // Copy buttons: the contact email on the landing page, and the bios and email on the press kit.
   const copyStatus = document.querySelector('.copy-status');
   if (navigator.clipboard?.writeText) {
