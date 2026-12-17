@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My stack · {{name}} ({{nickname}})</title>
+  <meta name="description" content="What {{nickname}} uses to build apps, backends and websites: AI tools, languages, services and software, with what each one is for.">
+  <link rel="canonical" href="{{siteUrl}}uses/">
+  <meta property="og:title" content="My stack · {{name}} ({{nickname}})">
+  <meta property="og:description" content="Apps, backend, websites, AI and tools: what I use and what each one is for.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{siteUrl}}uses/">
+  <meta property="og:image" content="{{socialImage}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@eknath_dev">
+  <meta name="twitter:image" content="{{socialImage}}">
+  <link rel="icon" type="image/svg+xml" href="../images/icons/favicon.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/icons/favicon-32x32.png?v=4">
+  <link rel="shortcut icon" href="../favicon.ico?v=4">
+  <link rel="apple-touch-icon" href="../images/icons/apple-touch-icon.png?v=4">
+  <meta name="theme-color" content="#0d1422" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+  <link rel="preload" href="../fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../js/ek-theme-preference.js?v=shared-theme-2"></script>
+  <link rel="stylesheet" href="../css/ek-tokens.css?v=shared-tokens-2">
+  <link rel="stylesheet" href="../css/home.css?v={{homeCssHash}}">
+  <link rel="stylesheet" href="../css/ek-components.css?v={{componentsHash}}">
+  <link rel="stylesheet" href="../css/ek-header.css?v=shared-header-4">
+  <script src="../js/ek-search.js?v={{searchJsHash}}" defer></script>
+  <script src="../js/ek-feedback.js?v=feedback-1" defer></script>
+  <script src="../js/home.js?v={{homeJsHash}}" defer></script>
+  <script src="../js/uses.js?v={{usesJsHash}}" defer></script>
+</head>
+<body>
+  {{siteHeader}}
+  <main id="main" class="wrap press uses">
+    <header class="press-head">
+      <p class="section-label">My stack</p>
+      <h1>What I use.</h1>
+      <p class="intro">{{usesIntro}} Things with a <span class="mine-tag">Built by me</span> tag are my own.</p>
+      <dl class="uses-now">{{usesNow}}</dl>
+      <p class="uses-updated">Last updated <time datetime="{{usesUpdated}}">{{usesUpdatedText}}</time>. <a href="https://qref.eknath.dev/ai/choosing-ai-tools/">How the AI tools compare in tests</a></p>
+    </header>
+    <div class="uses-bar">
+      <div class="uses-filter" role="group" aria-label="Which tools to show" hidden><button type="button" class="ek-btn ek-btn-sm" data-show="all" aria-pressed="true">All {{usesCount}}</button><button type="button" class="ek-btn ek-btn-sm" data-show="mine" aria-pressed="false">Built by me {{usesMineCount}}</button></div>
+      <nav aria-label="Jump to a part">{{usesJumps}}</nav>
+    </div>
+    {{usesGroups}}
+  </main>
+  <footer class="wrap"><span>{{name}} · {{nickname}}</span><a class="thanks" href="https://www.buymeacoffee.com/eknath" target="_blank" rel="noopener noreferrer" title="Support my work: everything here is free. Opens Buy Me a Coffee." aria-label="Support my work, via Buy Me a Coffee (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.4 2.7 5 6 5c2 0 3.4 1.1 4.2 2.4h.1C11.1 6.1 12.5 5 14.5 5 17.8 5 19.7 8.4 18.1 11.8 16 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Support my work</span></a><a href="../">Home</a></footer>
+</body>
+</html>

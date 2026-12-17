@@ -1,0 +1,50 @@
+{
+  "updated": "2026-12-17",
+  "intro": "The languages, services and tools behind my apps and sites, and what I use each one for.",
+  "now": [["Coding", "Claude Code with Opus 5.5"], ["Apps", "Kotlin and Compose Multiplatform"], ["Backend", "Google Sheets and Apps Script"], ["Sites", "Hugo on GitHub Pages"]],
+  "groups": [
+    { "id": "ai", "name": "AI", "text": "One tool per kind of work, not one winner.", "items": [
+      {"name": "Claude Code", "url": "https://code.claude.com/docs/en/overview", "text": "Hands on the code. My daily driver, with Opus 5.5.", "icon": "claudecode"},
+      {"name": "Muse", "url": "https://muse.ai", "text": "My agent on the phone: catches ideas and turns them into issues and drafts."},
+      {"name": "Gemini", "url": "https://gemini.google.com", "text": "The colleague I can ask anything: ideas, learning, the farm.", "icon": "googlegemini"},
+      {"name": "Antigravity CLI", "url": "https://antigravity.google/docs", "text": "The agy command. Drafts some of my articles."},
+      {"name": "Perplexity", "url": "https://www.perplexity.ai", "text": "Like a database of right now: current facts with their sources.", "icon": "perplexity"},
+      {"name": "Keel", "url": "https://keel.eknath.dev/", "text": "The memory and the rules my agents and I share.", "mine": true, "image": "images/stack/keel.svg"}
+    ] },
+    { "id": "apps", "name": "Apps", "text": "One codebase for Android, iOS, desktop and the web.", "items": [
+      {"name": "Kotlin", "url": "https://kotlinlang.org", "text": "The language for all my apps.", "icon": "kotlin"},
+      {"name": "Compose Multiplatform", "url": "https://www.jetbrains.com/compose-multiplatform/", "text": "The same screens on every platform.", "icon": "jetpackcompose"},
+      {"name": "Room and SQLite", "url": "https://developer.android.com/kotlin/multiplatform/room", "text": "Data on the device first, now in the browser too.", "icon": "sqlite"},
+      {"name": "Koin", "url": "https://insert-koin.io", "text": "Connects the parts of an app."},
+      {"name": "Android Studio", "url": "https://developer.android.com/studio", "text": "Where the apps get built and run.", "icon": "androidstudio"},
+      {"name": "Xcode", "url": "https://developer.apple.com/xcode/", "text": "For the iPhone and iPad builds.", "icon": "xcode"},
+      {"name": "Dhanika CMP", "url": "https://projects.eknath.dev/projects/dhanika-cmp/", "text": "My money app, and where I try all of the above.", "mine": true, "image": "images/stack/dhanika.svg"},
+      {"name": "Compose components", "url": "https://design.eknath.dev/compose/", "text": "Buttons, charts and forms with a look of their own.", "mine": true}
+    ] },
+    { "id": "backend", "name": "Backend", "text": "As little server as the job allows.", "items": [
+      {"name": "Google Sheets", "url": "https://workspace.google.com/products/sheets/", "text": "A database you can open and read. Hopper keeps its links in one.", "icon": "googlesheets"},
+      {"name": "Apps Script", "url": "https://developers.google.com/apps-script", "text": "The small piece of logic in front of the sheet.", "icon": "googleappsscript"},
+      {"name": "Python", "url": "https://www.python.org", "text": "For Keel, its server and its command line.", "icon": "python"},
+      {"name": "Go", "url": "https://go.dev", "text": "For command-line tools that ship as one file, like Aliasly.", "icon": "go"},
+      {"name": "Ktor", "url": "https://ktor.io", "text": "For a server in Kotlin. It ran NoCodeREST.", "icon": "ktor"},
+      {"name": "Zoho Catalyst", "url": "https://catalyst.zoho.com", "text": "Functions and hosting without a server. It ran Jots and NoCodeREST."}
+    ] },
+    { "id": "web", "name": "Websites", "text": "Static pages that load fast and cost nothing to run.", "items": [
+      {"name": "Hugo", "url": "https://gohugo.io", "text": "Builds my blog, projects, QuickRef, Tools and Design sites.", "icon": "hugo"},
+      {"name": "Plain JavaScript", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "text": "No framework unless the page needs one.", "icon": "javascript"},
+      {"name": "GitHub Pages", "url": "https://pages.github.com", "text": "Hosts all of it.", "icon": "github"},
+      {"name": "GitHub Actions", "url": "https://github.com/features/actions", "text": "Builds and publishes on every push.", "icon": "githubactions"},
+      {"name": "Design", "url": "https://design.eknath.dev/", "text": "The colours, type and components every site shares.", "mine": true}
+    ] },
+    { "id": "tools", "name": "Tools and software", "text": "The small things around the work.", "items": [
+      {"name": "Git and GitHub CLI", "url": "https://cli.github.com", "text": "Branches, issues and pull requests without leaving the terminal.", "icon": "git"},
+      {"name": "Homebrew", "url": "https://brew.sh", "text": "Installs everything else on the Mac.", "icon": "homebrew"},
+      {"name": "ddgr", "url": "https://github.com/jarun/ddgr", "text": "DuckDuckGo searches from the terminal.", "icon": "duckduckgo"},
+      {"name": "Podman", "url": "https://podman.io", "text": "Containers, when I need one.", "icon": "podman"},
+      {"name": "Aliasly", "url": "https://aliasly.eknath.dev/", "text": "Short names for long commands, with parameters.", "mine": true},
+      {"name": "Hopper", "url": "https://hop.eknath.dev/", "text": "Short links on my own domain.", "mine": true},
+      {"name": "Tools", "url": "https://tools.eknath.dev/", "text": "Charts, diagrams and checklists that live in a link.", "mine": true},
+      {"name": "QuickRef", "url": "https://qref.eknath.dev/", "text": "My cheatsheets, for what I look up again and again.", "mine": true}
+    ] }
+  ]
+}

@@ -9,6 +9,7 @@
     { "name": "Design", "url": "https://design.eknath.dev/", "text": "The shared look of these sites: colours, type and the components they are built from.", "kind": "Design system" },
     { "name": "Tazk", "url": "https://tazk.eknath.dev/", "text": "A collaborative task manager for groups and projects.", "kind": "Archived project" },
     { "name": "LinkX", "url": "https://linkx.eknath.dev/", "text": "A personal link library with folders, tags and public sharing.", "kind": "Archived project" },
+    { "name": "My stack", "url": "./uses/", "text": "What I use for apps, backend, websites and AI, and what each one is for.", "kind": "Uses" },
     { "name": "Press kit", "url": "./press/", "text": "Bios, photo, logo and brand colours.", "kind": "For press" }
   ]
 }

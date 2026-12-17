@@ -51,7 +51,33 @@ const pressTemplate = await readFile(path.join(root, 'src/press.html'), 'utf8');
 const pressHtml = pressTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in pressValues)) throw new Error(`Unknown press field ${key}`); return pressValues[key]; });
 const pressJson = { name: profile.name, nickname: profile.nickname, role: profile.role, tagline: profile.tagline, url: publicUrl, email: 'mail@eknath.dev', bios: Object.fromEntries(press.bios.map(b => [b.id.replace('bio-', ''), b.text])), facts: Object.fromEntries(press.facts), links: Object.fromEntries(press.links), assets: press.assets.map(a => ({ name: a.name, url: new URL(a.file, siteUrl).href })) };
 
-const reservedTopLevel = new Set(['press', 'css', 'js', 'images', 'fonts', 'webfonts', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'index.html', '404.html']);
+// My stack: /uses/. The list is data/uses.json, the logo shapes are in data/uses-icons.json.
+const uses = JSON.parse(await readFile(path.join(root, 'data/uses.json'), 'utf8'));
+const usesIcons = JSON.parse(await readFile(path.join(root, 'data/uses-icons.json'), 'utf8'));
+const usesMark = item => {
+  if (item.icon && !usesIcons[item.icon]) throw new Error(`Unknown icon ${item.icon} for ${item.name}`);
+  if (item.image) return `<img src="../${escape(item.image)}" alt="">`;
+  return item.icon ? `<svg viewBox="0 0 24 24"><path d="${escape(usesIcons[item.icon])}"/></svg>` : escape(item.name[0]);
+};
+const usesItems = uses.groups.flatMap(group => group.items);
+const usesValues = {
+  ...values,
+  siteHeader: siteHeader.replace(/href="\.\/"/g, 'href="../"').replace('aria-current="page"', ''),
+  socialImage: escape(publicImage),
+  usesJsHash: await hash('js/uses.js'),
+  usesIntro: escape(uses.intro),
+  usesUpdated: escape(uses.updated),
+  usesUpdatedText: escape(new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(uses.updated + 'T00:00:00Z'))),
+  usesNow: uses.now.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join(''),
+  usesCount: String(usesItems.length),
+  usesMineCount: String(usesItems.filter(item => item.mine).length),
+  usesJumps: uses.groups.map(g => `<a href="#${escape(g.id)}">${escape(g.name)}</a>`).join(''),
+  usesGroups: uses.groups.map(g => `<section class="press-block uses-group" id="${escape(g.id)}" aria-labelledby="u-${escape(g.id)}"><div class="uses-group-head"><h2 id="u-${escape(g.id)}">${escape(g.name)}</h2><p>${escape(g.text)}</p></div><ul class="uses-list">${g.items.map(item => `<li${item.mine ? ' data-mine' : ''}><a href="${escape(item.url)}"><span class="uses-mark${item.image ? ' uses-mark-image' : ''}" aria-hidden="true">${usesMark(item)}</span><span class="uses-body"><strong>${escape(item.name)}</strong>${item.mine ? '<span class="mine-tag">Built by me</span>' : ''}<span class="uses-why">${escape(item.text)}</span></span></a></li>`).join('')}</ul></section>`).join('\n    '),
+};
+const usesTemplate = await readFile(path.join(root, 'src/uses.html'), 'utf8');
+const usesHtml = usesTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in usesValues)) throw new Error(`Unknown uses field ${key}`); return usesValues[key]; });
+
+const reservedTopLevel = new Set(['press', 'uses', 'css', 'js', 'images', 'fonts', 'webfonts', 'favicon.ico', 'robots.txt', 'sitemap.xml', 'llms.txt', 'index.html', '404.html']);
 const redirects = Object.create(null);
 for (const [rawSlug, target] of Object.entries(rawRedirects)) {
   const slug = String(rawSlug).replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -101,9 +127,11 @@ await writeFile(path.join(output, '.nojekyll'), '');
 await mkdir(path.join(output, 'press'), { recursive: true });
 await writeFile(path.join(output, 'press/index.html'), pressHtml);
 await writeFile(path.join(output, 'press/press.json'), JSON.stringify(pressJson, null, 2) + '\n');
+await mkdir(path.join(output, 'uses'), { recursive: true });
+await writeFile(path.join(output, 'uses/index.html'), usesHtml);
 await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', siteUrl).href}\n`);
-await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl)}</loc></url><url><loc>${escape(publicUrl + 'press/')}</loc></url></urlset>\n`);
-await writeFile(path.join(output, 'llms.txt'), `# ${profile.name} (${profile.nickname})\n\n> ${profile.metaDescription}\n\n${profile.shortBio}\n\n## Website\n\n- [Profile](${publicUrl})\n- [Blog](https://md.eknath.dev/): Engineering articles and notes.\n- [Projects](https://projects.eknath.dev/): Projects and experiments.\n- [QuickRef](https://qref.eknath.dev/): Developer references.\n- [Press kit](${publicUrl}press/): Bios, facts, photo and logo.\n- [GitHub](https://github.com/Eganathan)\n- [LinkedIn](${profile.linkedin})\n`);
+await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl)}</loc></url><url><loc>${escape(publicUrl + 'press/')}</loc></url><url><loc>${escape(publicUrl + 'uses/')}</loc></url></urlset>\n`);
+await writeFile(path.join(output, 'llms.txt'), `# ${profile.name} (${profile.nickname})\n\n> ${profile.metaDescription}\n\n${profile.shortBio}\n\n## Website\n\n- [Profile](${publicUrl})\n- [Blog](https://md.eknath.dev/): Engineering articles and notes.\n- [Projects](https://projects.eknath.dev/): Projects and experiments.\n- [QuickRef](https://qref.eknath.dev/): Developer references.\n- [Press kit](${publicUrl}press/): Bios, facts, photo and logo.\n- [My stack](${publicUrl}uses/): What I use for apps, backend, websites and AI, and why.\n- [GitHub](https://github.com/Eganathan)\n- [LinkedIn](${profile.linkedin})\n`);
 
 for (const [slug, targetUrl] of Object.entries(redirects)) {
   const targetDir = path.join(output, slug);
