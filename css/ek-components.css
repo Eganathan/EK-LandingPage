@@ -49,6 +49,10 @@
 .ek-logos { display:flex;flex-wrap:wrap;gap:8px;margin:0 -20px;padding:0 20px;overflow-x:clip;list-style:none; }
 .ek-logos a { position:relative;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--ek-border);border-radius:var(--ek-radius-s);background:var(--ek-panel);color:var(--ek-muted);text-decoration:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1),color .15s,border-color .15s; }
 .ek-logos svg { width:20px;height:20px;fill:currentColor;transition:transform .25s cubic-bezier(.3,1.6,.5,1); }
+/* With the name in a <b>, it stays in view, and the <span> can say something more, such as why. */
+.ek-logos a:has(b) { display:flex;align-items:center;gap:9px;width:auto;padding:0 14px; }
+.ek-logos b { color:var(--ek-text);font:600 14px/1 var(--ek-font-body,inherit); }
+.ek-logos img { display:block;width:22px;height:22px;border-radius:var(--ek-radius-xs); }
 .ek-logos span { position:absolute;bottom:calc(100% + 8px);left:50%;padding:4px 10px;border-radius:var(--ek-radius-xs);background:var(--ek-text);color:var(--ek-bg);font:600 13px/1.5 var(--ek-font-body,inherit);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,10px) scale(.8);transform-origin:50% 100%;transition:opacity .15s,transform .25s cubic-bezier(.3,1.6,.5,1); }
 .ek-logos a:is(:hover,:focus-visible) { z-index:1;color:var(--ek-accent);border-color:var(--ek-accent);transform:translateY(-4px); }
 .ek-logos a:is(:hover,:focus-visible) svg { transform:scale(1.2); }
