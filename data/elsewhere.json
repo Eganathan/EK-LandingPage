@@ -12,7 +12,6 @@
   ],
   "more": [
     { "name": "All projects", "url": "https://projects.eknath.dev/", "text": "The full list, finished and archived" },
-    { "name": "Design", "url": "https://design.eknath.dev/", "text": "The look and parts these sites share" },
-    { "name": "Press kit", "url": "./press/", "text": "Bios, photo and logo" }
+    { "name": "Design", "url": "https://design.eknath.dev/", "text": "The look and parts these sites share" }
   ]
 }

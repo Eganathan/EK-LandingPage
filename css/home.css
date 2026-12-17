@@ -174,12 +174,11 @@ footer a{margin-left:0}footer a:first-of-type{margin-left:auto}
 .elsewhere-links{display:flex;gap:20px;margin-top:auto;padding-top:10px}
 .elsewhere-links a{padding:4px 0;font-size:.875rem;font-weight:600;color:var(--ek-accent)}
 .elsewhere-links a:hover{text-decoration:underline;text-underline-offset:4px}
-.elsewhere-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 28px;margin:24px 0 0;padding:0;list-style:none}
+.elsewhere-more{display:flex;flex-wrap:wrap;gap:8px 48px;margin:24px 0 0;padding:0;list-style:none}
 .elsewhere-more a{display:block;padding:8px 0}
 .elsewhere-more strong{display:block;font-size:.9375rem}
 .elsewhere-more span{font-size:.8125rem;color:var(--ek-muted)}
 .elsewhere-more a:hover strong{color:var(--ek-accent)}
-@media(max-width:900px){.elsewhere-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* My stack on the home page. */
@@ -187,3 +186,15 @@ footer a{margin-left:0}footer a:first-of-type{margin-left:auto}
 .stack .section-heading{flex-wrap:wrap;gap:16px;margin-bottom:24px}
 .stack .uses-now{margin:0}
 .stack .ek-logos{margin-top:16px}
+
+/* Cards answer the pointer: they rise a little and light up. The whole card opens the site, and Code stays a link of its own. */
+.elsewhere-list li{position:relative}
+.elsewhere-links a:first-child::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.elsewhere-links a:last-child{position:relative}
+.elsewhere-list li,.uses-list a{transition:transform .25s cubic-bezier(.3,1.6,.5,1),border-color .15s,box-shadow .25s}
+.elsewhere-list li:hover,.uses-list a:hover{transform:translateY(-4px);border-color:var(--ek-accent);box-shadow:0 14px 28px -18px var(--ek-accent)}
+.elsewhere-list h3{transition:color .15s}
+.elsewhere-list li:hover h3{color:var(--ek-accent)}
+.uses-mark svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.uses-list a:hover .uses-mark svg{transform:scale(1.2)}
+@media(prefers-reduced-motion:reduce){.elsewhere-list li,.uses-list a,.uses-mark svg{transition:none}.elsewhere-list li:hover,.uses-list a:hover,.uses-list a:hover .uses-mark svg{transform:none}}
