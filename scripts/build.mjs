@@ -26,9 +26,21 @@ const items = (list, origin, compact = false) => (list || []).filter(item => new
 const elsewhere = JSON.parse(await readFile(path.join(root, 'data/elsewhere.json'), 'utf8'));
 const elsewhereItems = elsewhere.items.map(item => `<li><span class="elsewhere-kind">${escape(item.kind)}</span><h3>${escape(item.name)}</h3><p>${escape(item.text)}</p><div class="elsewhere-links"><a href="${escape(item.url)}">Open<span class="sr-only"> ${escape(item.name)}</span></a><a href="${escape(item.code)}">Code<span class="sr-only"> of ${escape(item.name)} on GitHub</span></a></div></li>`).join('\n');
 const elsewhereMore = elsewhere.more.map(item => `<li><a href="${escape(item.url)}"><strong>${escape(item.name)}</strong><span>${escape(item.text)}</span></a></li>`).join('');
+// My stack: /uses/. The list is data/uses.json, the logo shapes are in data/uses-icons.json.
+const uses = JSON.parse(await readFile(path.join(root, 'data/uses.json'), 'utf8'));
+const usesIcons = JSON.parse(await readFile(path.join(root, 'data/uses-icons.json'), 'utf8'));
+const usesMark = item => {
+  if (item.icon && !usesIcons[item.icon]) throw new Error(`Unknown icon ${item.icon} for ${item.name}`);
+  if (item.image) return `<img src="../${escape(item.image)}" alt="">`;
+  return item.icon ? `<svg viewBox="0 0 24 24"><path d="${escape(usesIcons[item.icon])}"/></svg>` : escape(item.name[0]);
+};
+const usesItems = uses.groups.flatMap(group => group.items);
+const usesNow = uses.now.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join('');
+// A row of logos for the home page: the first ones on the list that have one, as many as fit on one line.
+const usesLogos = usesItems.filter(item => item.icon).slice(0, 23).map(item => `<li title="${escape(item.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${escape(usesIcons[item.icon])}"/></svg><span class="sr-only">${escape(item.name)}</span></li>`).join('');
 const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: profile.name, description: press.bios.find(b => b.id === 'bio-short').text, alternateName: profile.nickname, url: publicUrl, image: publicImage, jobTitle: profile.jobTitle, worksFor: { '@type': 'Organization', name: profile.organisation }, knowsAbout: profile.interests, sameAs: [profile.linkedin, 'https://github.com/Eganathan', 'https://x.com/eknath_dev', 'https://stackoverflow.com/users/6462865/eknath', 'https://g.dev/eknath'] }).replace(/</g, '\\u003c');
 const siteHeader = await readFile(path.join(root, 'src/partials/header.html'), 'utf8');
-const values = { siteHeader, elsewhereItems, elsewhereMore, elsewhereLabel: escape(elsewhere.label), elsewhereHeading: escape(elsewhere.heading), elsewhereIntro: escape(elsewhere.intro), ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev', true), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev', true) };
+const values = { siteHeader, elsewhereItems, elsewhereMore, usesNow, usesLogos, usesCount: String(usesItems.length), elsewhereLabel: escape(elsewhere.label), elsewhereHeading: escape(elsewhere.heading), elsewhereIntro: escape(elsewhere.intro), ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev', true), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev', true) };
 const hash = async file => createHash('md5').update(await readFile(path.join(root, file))).digest('hex').slice(0, 8);
 values.componentsHash = await hash('css/ek-components.css'); values.homeCssHash = await hash('css/home.css'); values.homeJsHash = await hash('js/home.js'); values.searchJsHash = await hash('js/ek-search.js');
 const template = await readFile(path.join(root, 'src/index.html'), 'utf8');
@@ -52,15 +64,6 @@ const pressTemplate = await readFile(path.join(root, 'src/press.html'), 'utf8');
 const pressHtml = pressTemplate.replace(/\{\{(\w+)\}\}/g, (_, key) => { if (!(key in pressValues)) throw new Error(`Unknown press field ${key}`); return pressValues[key]; });
 const pressJson = { name: profile.name, nickname: profile.nickname, role: profile.role, tagline: profile.tagline, url: publicUrl, email: 'mail@eknath.dev', bios: Object.fromEntries(press.bios.map(b => [b.id.replace('bio-', ''), b.text])), facts: Object.fromEntries(press.facts), links: Object.fromEntries(press.links), assets: press.assets.map(a => ({ name: a.name, url: new URL(a.file, siteUrl).href })) };
 
-// My stack: /uses/. The list is data/uses.json, the logo shapes are in data/uses-icons.json.
-const uses = JSON.parse(await readFile(path.join(root, 'data/uses.json'), 'utf8'));
-const usesIcons = JSON.parse(await readFile(path.join(root, 'data/uses-icons.json'), 'utf8'));
-const usesMark = item => {
-  if (item.icon && !usesIcons[item.icon]) throw new Error(`Unknown icon ${item.icon} for ${item.name}`);
-  if (item.image) return `<img src="../${escape(item.image)}" alt="">`;
-  return item.icon ? `<svg viewBox="0 0 24 24"><path d="${escape(usesIcons[item.icon])}"/></svg>` : escape(item.name[0]);
-};
-const usesItems = uses.groups.flatMap(group => group.items);
 const usesValues = {
   ...values,
   siteHeader: siteHeader.replace(/href="\.\/"/g, 'href="../"').replace('aria-current="page"', ''),
@@ -69,8 +72,6 @@ const usesValues = {
   usesIntro: escape(uses.intro),
   usesUpdated: escape(uses.updated),
   usesUpdatedText: escape(new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(uses.updated + 'T00:00:00Z'))),
-  usesNow: uses.now.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join(''),
-  usesCount: String(usesItems.length),
   usesMineCount: String(usesItems.filter(item => item.mine).length),
   usesJumps: uses.groups.map(g => `<a href="#${escape(g.id)}">${escape(g.name)}</a>`).join(''),
   usesGroups: uses.groups.map(g => `<section class="press-block uses-group" id="${escape(g.id)}" aria-labelledby="u-${escape(g.id)}"><div class="uses-group-head"><h2 id="u-${escape(g.id)}">${escape(g.name)}</h2><p>${escape(g.text)}</p></div><ul class="uses-list">${g.items.map(item => `<li${item.mine ? ' data-mine' : ''}><a href="${escape(item.url)}"><span class="uses-mark${item.image ? ' uses-mark-image' : ''}" aria-hidden="true">${usesMark(item)}</span><span class="uses-body"><strong>${escape(item.name)}</strong>${item.mine ? '<span class="mine-tag">Built by me</span>' : ''}<span class="uses-why">${escape(item.text)}</span></span></a></li>`).join('')}</ul></section>`).join('\n    '),

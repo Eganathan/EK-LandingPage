@@ -11,7 +11,6 @@
     { "name": "Aliasly", "url": "https://aliasly.eknath.dev/", "code": "https://github.com/Eganathan/aliasly", "kind": "Command line", "text": "Gives long terminal commands short names, with parameters. For macOS and Linux." }
   ],
   "more": [
-    { "name": "My stack", "url": "./uses/", "text": "What I build all this with" },
     { "name": "All projects", "url": "https://projects.eknath.dev/", "text": "The full list, finished and archived" },
     { "name": "Design", "url": "https://design.eknath.dev/", "text": "The look and parts these sites share" },
     { "name": "Press kit", "url": "./press/", "text": "Bios, photo and logo" }
