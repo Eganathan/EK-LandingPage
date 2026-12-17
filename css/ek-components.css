@@ -44,8 +44,20 @@
 .ek-menu-item { display:block;width:100%;padding:8px 10px;border:0;border-radius:var(--ek-radius-s);background:none;color:var(--ek-text);font:500 13px/1.3 var(--ek-font-body,inherit);text-align:left;cursor:pointer;white-space:nowrap; }
 .ek-menu-item:hover,.ek-menu-item:focus-visible { background:var(--ek-soft);outline:none; }
 .ek-menu-item:focus-visible { box-shadow:inset 0 0 0 2px var(--ek-accent); }
+/* ---- Logo row: small logos whose names pop up under the pointer or the keyboard focus. ---- */
+/* The sides are padded and pulled out again, so a name near the edge is not cut off and never makes the page scroll sideways. */
+.ek-logos { display:flex;flex-wrap:wrap;gap:8px;margin:0 -20px;padding:0 20px;overflow-x:clip;list-style:none; }
+.ek-logos a { position:relative;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--ek-border);border-radius:var(--ek-radius-s);background:var(--ek-panel);color:var(--ek-muted);text-decoration:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1),color .15s,border-color .15s; }
+.ek-logos svg { width:20px;height:20px;fill:currentColor;transition:transform .25s cubic-bezier(.3,1.6,.5,1); }
+.ek-logos span { position:absolute;bottom:calc(100% + 8px);left:50%;padding:4px 10px;border-radius:var(--ek-radius-xs);background:var(--ek-text);color:var(--ek-bg);font:600 13px/1.5 var(--ek-font-body,inherit);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,10px) scale(.8);transform-origin:50% 100%;transition:opacity .15s,transform .25s cubic-bezier(.3,1.6,.5,1); }
+.ek-logos a:is(:hover,:focus-visible) { z-index:1;color:var(--ek-accent);border-color:var(--ek-accent);transform:translateY(-4px); }
+.ek-logos a:is(:hover,:focus-visible) svg { transform:scale(1.2); }
+.ek-logos a:is(:hover,:focus-visible) span { opacity:1;transform:translate(-50%,0); }
+.ek-logos li:first-child span { left:0;transform:translateY(10px) scale(.8);transform-origin:21px 100%; }
+.ek-logos li:first-child a:is(:hover,:focus-visible) span { transform:none; }
 @media (prefers-reduced-motion: reduce) {
-  .ek-btn,.ek-caret { transition:none; }
+  .ek-btn,.ek-caret,.ek-logos a,.ek-logos svg,.ek-logos span { transition:none; }
+  .ek-logos a:is(:hover,:focus-visible),.ek-logos a:is(:hover,:focus-visible) svg { transform:none; }
 }
 @media (max-width:600px) {
   /* A menu opens full width under its toolbar, so it can never hang off the edge of the screen. */

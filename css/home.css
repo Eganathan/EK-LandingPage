@@ -186,6 +186,4 @@ footer a{margin-left:0}footer a:first-of-type{margin-left:auto}
 .stack{padding:40px 0 56px;border-top:1px solid var(--ek-border)}
 .stack .section-heading{flex-wrap:wrap;gap:16px;margin-bottom:24px}
 .stack .uses-now{margin:0}
-.stack-logos{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.stack-logos li{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--ek-border);border-radius:var(--ek-radius-s);background:var(--ek-panel);color:var(--ek-muted)}
-.stack-logos svg{width:20px;height:20px;fill:currentColor}
+.stack .ek-logos{margin-top:16px}
