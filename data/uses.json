@@ -21,6 +21,7 @@
     ] },
     { "id": "apps", "name": "App stack", "text": "What I build apps with.", "items": [
       {"name": "Kotlin and Compose Multiplatform", "url": "https://www.jetbrains.com/compose-multiplatform/", "text": "One codebase and the same screens on Android, iOS, desktop and the web.", "icon": "jetpackcompose"},
+      {"name": "Calf", "url": "https://github.com/MohamedRejeb/Calf", "text": "Screens that look native on each platform, Material on Android and Cupertino on iOS. For projects that need it."},
       {"name": "Room and SQLite", "url": "https://developer.android.com/kotlin/multiplatform/room", "text": "Data on the device first. It even runs in the browser version of Dhanika.", "icon": "sqlite"},
       {"name": "Compose components", "url": "https://design.eknath.dev/compose/", "text": "Buttons, charts and forms with a look of their own.", "mine": true}
     ] },
