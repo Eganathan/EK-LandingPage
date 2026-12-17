@@ -51,7 +51,7 @@ const pressValues = {
   ...values,
   siteHeader: siteHeader.replace(/href="\.\/"/g, 'href="../"').replace('aria-current="page"', ''),
   socialImage: escape(publicImage),
-  bios: press.bios.map(b => `<article class="bio"><div class="bio-top"><h3>${escape(b.label)}</h3><button type="button" class="ek-btn ek-btn-sm copy-email" data-copy-text="${attr(b.text)}" hidden>Copy</button></div><p id="${escape(b.id)}">${escape(b.text)}</p></article>`).join(''),
+  bios: press.bios.map(b => `<article class="bio"><div class="bio-top"><h3>${escape(b.label)}</h3><button type="button" class="ek-btn ek-btn-sm copy-email" data-copy-text="${attr(b.text)}" data-copy-done="Bio copied" hidden>Copy</button></div><p id="${escape(b.id)}">${escape(b.text)}</p></article>`).join(''),
   facts: press.facts.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join(''),
   topics: press.topics.map(t => `<li><a href="${escape(t.url)}"><h3>${escape(t.title)}</h3><p>${escape(t.text)}</p></a></li>`).join(''),
   assets: press.assets.map(a => `<li><a class="asset" href="../${escape(a.file)}" download><span class="asset-thumb"><img src="../${escape(a.file)}" alt="" loading="lazy"></span><span><strong>${escape(a.name)}</strong><small>${escape(a.note)}</small></span></a></li>`).join(''),

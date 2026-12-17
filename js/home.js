@@ -50,7 +50,7 @@
       const label = button.textContent;
       button.addEventListener('click', async () => {
         const text = button.dataset.copyText || 'mail@eknath.dev';
-        await window.ekCopy(text, { button, done: 'Email address copied' });
+        await window.ekCopy(text, { button, done: button.dataset.copyDone || 'Email address copied' });
       });
     });
   }
