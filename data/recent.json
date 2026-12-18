@@ -1,6 +1,12 @@
 {
   "blog": [
     {
+      "title": "Compose Multiplatform Release with GitHub Actions: Android, iOS and Desktop From One Tag",
+      "url": "https://md.eknath.dev/posts/cmp/cmp-release-github-actions/",
+      "description": "A Compose Multiplatform (KMP) release pipeline on GitHub Actions: how I made one tag build Dhanika for Android, iPhone, Mac, Windows and Linux on GitHub, kept …",
+      "date": "2026-12-18"
+    },
+    {
       "title": "The Thought Survived: Why I’m Loving Muse",
       "url": "https://md.eknath.dev/posts/ai-ml/the-thought-survived-why-im-loving-muse/",
       "description": "Some things are easier to say than to type. Why Muse on mobile, with voice, memory, connected tools and real follow-through, changed how my ideas become work.",
@@ -11,12 +17,6 @@
       "url": "https://md.eknath.dev/posts/ai-ml/how-a-prompt-becomes-a-widget/",
       "description": "Claude can now build phone widgets from a prompt. Here is how an app can turn a sentence into a native widget without an app update: a script, a tree of nodes, …",
       "date": "2026-12-16"
-    },
-    {
-      "title": "Beside, Not Instead: What Skydive Changed in How I See AI",
-      "url": "https://md.eknath.dev/posts/ai-ml/chatgpt-skydive-beside-not-instead/",
-      "description": "A reflection on OpenAI's Skydive: why a release I would normally scroll past made me stop, and what it says about the direction AI is taking.",
-      "date": "2026-12-15"
     }
   ],
   "projects": [
@@ -41,6 +41,12 @@
   ],
   "quickref": [
     {
+      "title": "Compose Multiplatform",
+      "url": "https://qref.eknath.dev/skills/compose-multiplatform/",
+      "description": "Build and ship a Compose Multiplatform app: start the project, share the UI, keep platform code small, test, and release every platform from one git tag with …",
+      "date": "2026-12-18"
+    },
+    {
       "title": "Keyboard Shortcuts by Place",
       "url": "https://qref.eknath.dev/tools/keyboard-shortcuts/",
       "description": "The same keys do different things in an email, a document, a chat, a spreadsheet, a code editor and the browser. What each one does, and where.",
@@ -50,12 +56,6 @@
       "title": "Port Numbers",
       "url": "https://qref.eknath.dev/tools/port-numbers/",
       "description": "Which service usually listens on a port, what IANA registered there, and how to see what holds a port.",
-      "date": "2026-12-14"
-    },
-    {
-      "title": "MIME Types",
-      "url": "https://qref.eknath.dev/tools/mime-types/",
-      "description": "The Content-Type for common file extensions, which ones are registered with IANA, and how to set them.",
       "date": "2026-12-14"
     }
   ]
