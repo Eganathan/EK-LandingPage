@@ -22,19 +22,19 @@
   "projects": [
     {
       "title": "Dhanika CMP - Know What Is Left to Spend",
-      "url": "https://projects.eknath.dev/projects/dhanika-cmp/",
+      "url": "https://projects.eknath.dev/dhanika-cmp/",
       "description": "A private money app for Android, iOS, desktop and the web from one Kotlin codebase. Shows what is left to spend this month and this week, keeps accounts, …",
       "date": "2026-12-16"
     },
     {
       "title": "ConnectionApp (working title) - Connect Once, Stay Connected",
-      "url": "https://projects.eknath.dev/projects/connectionapp/",
+      "url": "https://projects.eknath.dev/connectionapp/",
       "description": "A relationship app where people exchange connections, not values: share only the details you choose, see them stay up to date, and take them back when you …",
       "date": "2026-12-10"
     },
     {
       "title": "Hopper - Short Links in Your Own Google Sheet",
-      "url": "https://projects.eknath.dev/projects/hopper/",
+      "url": "https://projects.eknath.dev/hopper/",
       "description": "Short links on your own domain, kept in a Google Sheet. A static site forwards, one Google script reads and writes, and only your Google account can change …",
       "date": "2026-12-09"
     }
