@@ -41,6 +41,12 @@
   ],
   "quickref": [
     {
+      "title": "GitHub CLI (gh)",
+      "url": "https://qref.eknath.dev/tools/github-cli/",
+      "description": "GitHub from the terminal: sign in, repositories, pull requests, issues, Actions runs, releases, and secrets, variables and environments for CI.",
+      "date": "2026-12-19"
+    },
+    {
       "title": "Compose Multiplatform",
       "url": "https://qref.eknath.dev/skills/compose-multiplatform/",
       "description": "Build and ship a Compose Multiplatform app: start the project, share the UI, keep platform code small, test, and release every platform from one git tag with …",
@@ -51,12 +57,6 @@
       "url": "https://qref.eknath.dev/tools/keyboard-shortcuts/",
       "description": "The same keys do different things in an email, a document, a chat, a spreadsheet, a code editor and the browser. What each one does, and where.",
       "date": "2026-12-17"
-    },
-    {
-      "title": "Port Numbers",
-      "url": "https://qref.eknath.dev/tools/port-numbers/",
-      "description": "Which service usually listens on a port, what IANA registered there, and how to see what holds a port.",
-      "date": "2026-12-14"
     }
   ]
 }
