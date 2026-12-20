@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "intro": "The few I chose for a reason, and some that are hard to find. I’m not tied to one language or platform: the project decides.",
   "now": [["Coding", "Claude Code with Opus 5.5"], ["Apps", "Kotlin and Compose Multiplatform"], ["Backend", "Firebase, GCP, Catalyst or InstantDB"], ["Sites", "Hugo on GitHub Pages"]],
   "daily": [
@@ -33,7 +33,8 @@
     { "id": "hosting", "name": "Domains and servers", "text": "Where my sites live on the internet.", "items": [
       {"name": "GoDaddy", "url": "https://www.godaddy.com", "text": "Where my domain is registered, eknath.dev.", "icon": "godaddy"},
       {"name": "Cloudflare", "url": "https://www.cloudflare.com", "text": "DNS and protection in front of a site.", "icon": "cloudflare"},
-      {"name": "ServerByt", "url": "https://www.serverbyt.in/", "text": "My web hosting, for what a static page can't do."}
+      {"name": "ServerByt", "url": "https://www.serverbyt.in/", "text": "My web hosting, for what a static page can't do."},
+      {"name": "natvps.cc", "url": "https://natvps.cc", "text": "A tiny NAT server for about $18 a year. It runs vps.eknath.dev, where I test and learn."}
     ] },
     { "id": "notifications", "name": "Notifications and bots", "text": "How my projects reach me.", "items": [
       {"name": "Telegram", "url": "https://core.telegram.org/bots", "text": "My first choice for bots and alerts.", "icon": "telegram"}
