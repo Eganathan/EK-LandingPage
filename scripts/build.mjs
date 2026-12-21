@@ -140,7 +140,23 @@ await mkdir(path.join(output, 'uses'), { recursive: true });
 await writeFile(path.join(output, 'uses/index.html'), usesHtml);
 await mkdir(path.join(output, 'thanks'), { recursive: true });
 await writeFile(path.join(output, 'thanks/index.html'), thanksHtml);
-await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', siteUrl).href}\n`);
+await writeFile(path.join(output, 'robots.txt'), [
+  'User-agent: *',
+  'Allow: /',
+  '',
+  '# AI agents welcome: explicit allowances (agent-legibility, EK-Tools#1)',
+  'User-agent: meta-webindexer',
+  'Allow: /',
+  '',
+  'User-agent: Google-Agent',
+  'Allow: /',
+  '',
+  'User-agent: Claude-Agent',
+  'Allow: /',
+  '',
+  `Sitemap: ${new URL('sitemap.xml', siteUrl).href}`,
+  '',
+].join('\n'));
 await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(publicUrl)}</loc></url><url><loc>${escape(publicUrl + 'press/')}</loc></url><url><loc>${escape(publicUrl + 'uses/')}</loc></url><url><loc>${escape(publicUrl + 'thanks/')}</loc></url></urlset>\n`);
 await writeFile(path.join(output, 'llms.txt'), `# ${profile.name} (${profile.nickname})\n\n> ${profile.metaDescription}\n\n${profile.shortBio}\n\n## Website\n\n- [Profile](${publicUrl})\n- [Blog](https://md.eknath.dev/): Engineering articles and notes.\n- [Projects](https://projects.eknath.dev/): Projects and experiments.\n- [QuickRef](https://qref.eknath.dev/): Developer references.\n- [Press kit](${publicUrl}press/): Bios, facts, photo and logo.\n- [My stack](${publicUrl}uses/): What I use for apps, backend, websites and AI, and why.\n- [GitHub](https://github.com/Eganathan)\n- [LinkedIn](${profile.linkedin})\n`);
 
