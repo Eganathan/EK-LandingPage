@@ -41,22 +41,22 @@
   ],
   "quickref": [
     {
+      "title": "Marketing in Text: Threads, X and Other Text-First Places",
+      "url": "https://qref.eknath.dev/skills/marketing-in-text/",
+      "description": "How to market your work where text is prominent: a slow social intro, excerpts from your own site, a rotation of sources, and approval before anything posts.",
+      "date": "2026-12-20"
+    },
+    {
+      "title": "Sheet as a Database (BYOB)",
+      "url": "https://qref.eknath.dev/specs/sheet-as-database/",
+      "description": "BYOB — bring your own backend: optional sync through a Google Sheet the user owns, running an Apps Script the user deployed. No account, no permissions page, no …",
+      "date": "2026-12-20"
+    },
+    {
       "title": "GitHub CLI (gh)",
       "url": "https://qref.eknath.dev/tools/github-cli/",
       "description": "GitHub from the terminal: sign in, repositories, pull requests, issues, Actions runs, releases, and secrets, variables and environments for CI.",
       "date": "2026-12-19"
-    },
-    {
-      "title": "Compose Multiplatform",
-      "url": "https://qref.eknath.dev/skills/compose-multiplatform/",
-      "description": "Build and ship a Compose Multiplatform app: start the project, share the UI, keep platform code small, test, and release every platform from one git tag with …",
-      "date": "2026-12-18"
-    },
-    {
-      "title": "Keyboard Shortcuts by Place",
-      "url": "https://qref.eknath.dev/tools/keyboard-shortcuts/",
-      "description": "The same keys do different things in an email, a document, a chat, a spreadsheet, a code editor and the browser. What each one does, and where.",
-      "date": "2026-12-17"
     }
   ]
 }
