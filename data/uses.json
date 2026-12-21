@@ -34,7 +34,7 @@
       {"name": "GoDaddy", "url": "https://www.godaddy.com", "text": "Where my domain is registered, eknath.dev.", "icon": "godaddy"},
       {"name": "Cloudflare", "url": "https://www.cloudflare.com", "text": "DNS and protection in front of a site.", "icon": "cloudflare"},
       {"name": "ServerByt", "url": "https://www.serverbyt.in/", "text": "My web hosting, for what a static page can't do."},
-      {"name": "natvps.cc", "url": "https://natvps.cc", "text": "A tiny NAT server for about $18 a year. It runs vps.eknath.dev, where I test and learn."}
+      {"name": "natvps.cc", "url": "https://natvps.cc/?ref=DEVEKNVTT7", "text": "A tiny NAT server for about $18 a year. It runs vps.eknath.dev, where I test and learn."}
     ] },
     { "id": "notifications", "name": "Notifications and bots", "text": "How my projects reach me.", "items": [
       {"name": "Telegram", "url": "https://core.telegram.org/bots", "text": "My first choice for bots and alerts.", "icon": "telegram"}
