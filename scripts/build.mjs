@@ -30,6 +30,9 @@ const usesIcons = JSON.parse(await readFile(path.join(root, 'data/ek-icons.json'
 const openIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>';
 const codeIcon = `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="${escape(usesIcons.github.path)}"/></svg>`;
 const builtLink = (url, label, icon) => `<a class="ek-btn ek-btn-quiet ek-btn-icon ek-btn-sm" href="${escape(url)}" aria-label="${escape(label)}" title="${escape(label)}">${icon}</a>`;
+for (const item of built.items) if (!/^\d{4}-\d{2}-\d{2}$/.test(item.date || '')) throw new Error(`data/built.json: ${item.name} needs a date (the date of its page on projects.eknath.dev)`);
+// Newest first. The sort is stable, so two on one day keep the order they are written in.
+built.items.sort((a, b) => b.date.localeCompare(a.date));
 const builtItems = built.items.map(item => `<li><h3>${escape(item.name)}</h3><p>${escape(item.text)}</p><div class="built-links">${builtLink(item.url, `Open ${item.name}`, openIcon)}${builtLink(item.code, `${item.name} code on GitHub`, codeIcon)}</div></li>`).join('\n');
 const usesMark = item => {
   if (item.icon && !usesIcons[item.icon]) throw new Error(`Unknown icon ${item.icon} for ${item.name}`);
