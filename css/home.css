@@ -187,3 +187,14 @@ footer a{margin-left:0}footer a:first-of-type{margin-left:auto}
 .people h2 a:hover{color:var(--ek-accent)}
 .people p{margin-top:var(--ek-space-1);color:var(--ek-muted);line-height:1.75}
 .people-back{margin-top:var(--ek-space-5)}
+
+.corner-note{color:var(--ek-muted);font-size:.9375rem;line-height:1.7;margin:-12px 0 var(--ek-space-4);max-width:560px}
+.corner-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.corner-list li{background:var(--ek-panel);border:1px solid var(--ek-border);border-radius:var(--ek-radius-m);transition:transform .25s cubic-bezier(.3,1.6,.5,1),border-color .15s,box-shadow .25s}
+.corner-list a{display:flex;flex-direction:column;gap:var(--ek-space-3);height:100%;padding:18px 20px}
+.corner-list p{font-size:.9375rem;line-height:1.65}
+.corner-list small{margin-top:auto;color:var(--ek-muted);font-size:.8125rem}
+.corner-list li:hover{border-color:var(--ek-accent)}
+@media(min-width:621px){.corner-list li:hover{transform:translateY(-4px);box-shadow:0 14px 28px -18px var(--ek-accent)}}
+@media(max-width:900px){.corner-list{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.corner-list li{transition:none}.corner-list li:hover{transform:none}}

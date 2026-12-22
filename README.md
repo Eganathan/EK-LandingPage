@@ -15,6 +15,7 @@ Open http://127.0.0.1:1318/. Deploy only the contents of `dist/`.
 - `css/home.css`: Landing layout and responsive typography.
 - `js/home.js`: theme preference and optional recent-content refresh.
 - `data/landing.json`: Landing-specific editorial copy. The biography comes from canonical profile.json.
+- `data/corner.json`: "From my corner", latest substantive Threads posts (newest first, keep three). After each approved post, add it at the top with date, opening line and post URL; skip jokes. No embed script, no tracking.
 - `data/built.json`: the "What I’ve built" part: name, site (`url`), code (`code`) and one short line each.
 - `src/partials/support-band.html`: the Support band, hidden for now and not included in the page. Paste it back into `src/index.html` to show it again. The footer link stays.
 - `data/uses.json`: the `/uses/` page, my stack. One line per tool: name, url, text, and optionally `icon` (a name from the shared set, design.eknath.dev/icons/), `image` (a file in `images/stack/`) and `"mine": true` for the "Built by me" tag. `daily` is the row on the home page: what is opened every day. List only what was chosen for a reason, not the obvious tools. Without an icon the first letter is shown. Change `updated` too.

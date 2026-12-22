@@ -15,6 +15,7 @@ const profile = JSON.parse(await readFile(path.join(root, 'data/profile.json'), 
 const landing = JSON.parse(await readFile(path.join(root, 'data/landing.json'), 'utf8'));
 const recent = JSON.parse(await readFile(path.join(root, 'data/recent.json'), 'utf8'));
 const press = JSON.parse(await readFile(path.join(root, 'data/press.json'), 'utf8'));
+const corner = JSON.parse(await readFile(path.join(root, 'data/corner.json'), 'utf8'));
 const rawRedirects = JSON.parse(await readFile(path.join(root, 'data/redirects.json'), 'utf8'));
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const items = (list, origin) => (list || []).filter(item => new URL(item.url).origin === origin).slice(0, 3).map(item => {
@@ -43,9 +44,14 @@ const usesItems = uses.groups.flatMap(group => group.items);
 const usesNow = uses.now.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join('');
 // The home page shows what I open every day, and each one opens the thing itself.
 const dailyLogos = uses.daily.map(item => `<li><a href="${escape(item.url)}">${item.image ? `<img src="./${escape(item.image)}" alt="">` : item.icon ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${escape(usesIcons[item.icon].path)}"/></svg>` : ''}<b>${escape(item.name)}</b></a></li>`).join('');
-const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: profile.name, description: press.bios.find(b => b.id === 'bio-short').text, alternateName: profile.nickname, url: publicUrl, image: publicImage, jobTitle: profile.jobTitle, worksFor: { '@type': 'Organization', name: profile.organisation }, knowsAbout: profile.interests, sameAs: [profile.linkedin, 'https://github.com/Eganathan', 'https://x.com/eknath_dev', 'https://stackoverflow.com/users/6462865/eknath', 'https://g.dev/eknath'] }).replace(/</g, '\\u003c');
+const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: profile.name, description: press.bios.find(b => b.id === 'bio-short').text, alternateName: profile.nickname, url: publicUrl, image: publicImage, jobTitle: profile.jobTitle, worksFor: { '@type': 'Organization', name: profile.organisation }, knowsAbout: profile.interests, sameAs: [profile.linkedin, 'https://github.com/Eganathan', 'https://x.com/eknath_dev', 'https://www.threads.com/@3kna7h__', 'https://stackoverflow.com/users/6462865/eknath', 'https://g.dev/eknath'] }).replace(/</g, '\\u003c');
 const siteHeader = await readFile(path.join(root, 'src/partials/header.html'), 'utf8');
-const values = { siteHeader, openIcon, builtItems, usesNow, dailyLogos, usesCount: String(usesItems.length), ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev'), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev') };
+const cornerItems = corner.items.slice(0, 3).map(item => {
+  const date = new Date(item.date + 'T00:00:00Z');
+  const label = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(date);
+  return `<li><a href="${escape(item.url)}"><p>${escape(item.text)}</p><small><time datetime="${escape(item.date)}">${escape(label)}</time> · Threads</small></a></li>`;
+}).join('\n');
+const values = { siteHeader, openIcon, builtItems, cornerItems, cornerProfile: escape(corner.profile), usesNow, dailyLogos, usesCount: String(usesItems.length), ...Object.fromEntries(Object.entries({ ...profile, ...landing }).map(([key, value]) => [key, escape(value)])), siteUrl: escape(publicUrl), siteImage: escape(publicImage), structuredData, blogItems: items(recent.blog, 'https://md.eknath.dev'), projectItems: items(recent.projects, 'https://projects.eknath.dev'), quickrefItems: items(recent.quickref, 'https://qref.eknath.dev') };
 const hash = async file => createHash('md5').update(await readFile(path.join(root, file))).digest('hex').slice(0, 8);
 values.componentsHash = await hash('css/ek-components.css'); values.homeCssHash = await hash('css/home.css'); values.homeJsHash = await hash('js/home.js'); values.searchJsHash = await hash('js/ek-search.js');
 const template = await readFile(path.join(root, 'src/index.html'), 'utf8');
