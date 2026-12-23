@@ -84,3 +84,21 @@
     } catch { /* Keep the generated HTML snapshot and working collection links. */ }
   });
 })();
+
+// HopCode: a code typed on the landing page hops straight to hop.eknath.dev/<code>.
+// Pasting a whole short link works too; the code is its last path part.
+(() => {
+  const form = document.getElementById('hopcode');
+  if (!form) return;
+  const input = document.getElementById('hopcode-input');
+  const hint = document.getElementById('hopcode-hint');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const code = input.value.trim().replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop().toLowerCase();
+    if (/^[a-z0-9][a-z0-9-]{0,39}$/.test(code)) { location.href = `https://hop.eknath.dev/${code}`; return; }
+    hint.textContent = code ? 'That is not a code. Use letters, numbers and dashes.' : 'Type a code first.';
+    hint.classList.add('is-wrong');
+    input.focus();
+  });
+  input.addEventListener('input', () => { hint.classList.remove('is-wrong'); hint.textContent = 'Got a code from me? Type it here instead of the whole address.'; });
+})();

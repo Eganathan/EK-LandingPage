@@ -190,6 +190,9 @@ const notFoundScript = [
   `const relPath=rawPath.startsWith(basePath)?rawPath.slice(basePath.length):rawPath;`,
   `const slug=relPath.replace(/^\\/+|\\/+$/g,'').toLowerCase();`,
   `if(Object.prototype.hasOwnProperty.call(redirects,slug)){document.documentElement.style.visibility='hidden';window.location.replace(redirects[slug]);}`,
+  // HopCode: eknath.dev/htf (also /h:tf and /h/tf) hops to hop.eknath.dev/tf, so a code never needs the whole address typed.
+  `const hop=slug.match(/^h[:\\/]?([a-z0-9][a-z0-9-]{0,39})$/);`,
+  `if(hop){document.documentElement.style.visibility='hidden';window.location.replace('https://hop.eknath.dev/'+hop[1]);}`,
 ].join('');
 const notFoundContent = (await readFile(path.join(root, 'src/partials/404-content.html'), 'utf8')).replaceAll('{{homeUrl}}', escape(publicUrl));
 const notFoundHtml = `<!doctype html>
