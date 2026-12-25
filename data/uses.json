@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "intro": "The few I chose for a reason, and some that are hard to find. I’m not tied to one language or platform: the project decides.",
   "now": [["Coding", "Claude Code with Opus 5.5"], ["Apps", "Kotlin and Compose Multiplatform"], ["Backend", "Sethu, Firebase, GCP, Catalyst or InstantDB"], ["Sites", "Hugo on GitHub Pages"]],
   "daily": [
@@ -48,6 +48,7 @@
     { "id": "terminal", "name": "Terminal", "text": "Where I love to work.", "items": [
       {"name": "Mole", "url": "https://formulae.brew.sh/formula/mole", "text": "Cleans up the Mac from the terminal. It frees 50 to 60 GB for me."},
       {"name": "ddgr", "url": "https://github.com/jarun/ddgr", "text": "DuckDuckGo searches from the terminal.", "icon": "duckduckgo"},
+      {"name": "pai", "url": "https://projects.eknath.dev/pai/", "text": "My variables, the commands I run often, and what is holding a port.", "mine": true, "image": "images/stack/pai.svg"},
       {"name": "Aliasly", "url": "https://aliasly.eknath.dev/", "text": "Short names for long commands, with parameters.", "mine": true}
     ] }
   ]

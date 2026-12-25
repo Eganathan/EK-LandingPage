@@ -1,5 +1,6 @@
 {
   "items": [
+    {"name": "pai", "url": "https://projects.eknath.dev/pai/", "code": "https://github.com/Eganathan/pai", "text": "Your variables, saved commands and ports, in one small program.", "date": "2026-12-25"},
     {"name": "Sethu", "url": "https://sethu.eknath.dev/", "code": "https://github.com/Eganathan/sethu", "text": "A small backend you run yourself: REST tables, webhooks and cron jobs.", "date": "2026-12-21"},
     {"name": "Dhanika CMP", "url": "https://dhanika.eknath.dev/", "code": "https://github.com/Eganathan/Dhanika-CMP", "text": "A private money app for Android, iOS, desktop and the web.", "date": "2026-12-16"},
     {"name": "Hopper", "url": "https://hop.eknath.dev/", "code": "https://github.com/Eganathan/hopper", "text": "Short links on your own domain, kept in a Google Sheet you own.", "date": "2026-12-09"},
